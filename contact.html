@@ -1,94 +1,463 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="preload" as="image" href="images/Lightning background (1)-optimized.webp" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact | Michael Hess Portfolio</title>
+    <meta name="description" content="Contact Michael Hess about technical operations, application support, software projects, or Print This." />
     <link rel="stylesheet" href="style.css" />
     <style>
-        .dropdown-menu a:hover {
-            background: rgba(34, 48, 68, 0.92);
-            color: #aad8ff;
+        body.contact-studio {
+            color-scheme: dark;
+            --studio-ink: #f0f8fa;
+            --studio-muted: #bbccd3;
+            --studio-accent: #9ce9f1;
+            --studio-line: #365260;
+            --studio-panel: #19252c;
+            --studio-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+            background:
+                radial-gradient(ellipse at 82% 3%, #223d4b 0%, transparent 63%) top / 100% 48rem no-repeat,
+                #11171d;
+            color: var(--studio-ink);
+            font-family: system-ui, sans-serif;
         }
-        .dropdown-menu a {
-            color: #fff !important;
-        }
-        .dropdown-menu {
-            background: rgba(20,24,34,0.97);
-            min-width: 180px;
-            box-shadow: 0 10px 35px rgba(0,0,0,.35);
-            border-radius: 18px;
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.12);
-            z-index: 1001;
-        }
-        body {
-            background: url('images/Lightning background (1)-optimized.webp') no-repeat center center fixed;
-            background-size: cover;
-        }
-        .blur-bg {
-            position: fixed; inset: 0; z-index: 0;
-            backdrop-filter: blur(12px);
-        }
-        .menu-container { position: absolute; top: 20px; right: 30px; z-index: 1000; }
 
-        /* Contact page link hover effect */
-        a {
-            color: #fff;
-            transition: color 0.22s, transform 0.18s;
+        .contact-studio *, .contact-studio *::before, .contact-studio *::after { box-sizing: border-box; }
+        .contact-studio :is(a, button, input, textarea):focus-visible {
+            outline: 2px solid var(--studio-accent);
+            outline-offset: 4px;
         }
-        a:hover {
-            color: #aad8ff !important;
-            transform: scale(1.08);
-            z-index: 1;
+        .studio-top, .studio-main {
+            width: min(1100px, calc(100% - clamp(2rem, 8vw, 7rem)));
+            margin-inline: auto;
+        }
+        .studio-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding-block: 1.25rem;
+            border-bottom: 1px solid var(--studio-line);
+        }
+        .studio-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: .72rem;
+            color: var(--studio-ink);
+            text-decoration: none;
+            font-size: .87rem;
+            font-weight: 650;
+        }
+        .studio-monogram {
+            display: grid;
+            width: 2.35rem;
+            flex: 0 0 2.35rem;
+            aspect-ratio: 1;
+            place-items: center;
+            border: 1px solid #5e8796;
+            border-radius: .35rem;
+            background: #20323b;
+            color: var(--studio-accent);
+            font: 600 .78rem var(--studio-mono);
+            letter-spacing: .08em;
+        }
+        .contact-studio .menu-container { position: relative; inset: auto; }
+        .contact-studio .menu-btn {
+            padding: .65rem .85rem;
+            border: 1px solid #4b6c7a;
+            border-radius: .35rem;
+            background: #1e2e36;
+            color: var(--studio-ink);
+            font: 600 .86rem system-ui, sans-serif;
+            white-space: nowrap;
+        }
+        .contact-studio .menu-btn:hover { background: #2b424c; opacity: 1; }
+        .contact-studio .dropdown-menu {
+            min-width: 13rem;
+            border: 1px solid var(--studio-line);
+            border-radius: .45rem;
+            background: var(--studio-panel);
+        }
+        .contact-studio .dropdown-menu a { color: var(--studio-ink); }
+        .contact-studio .dropdown-menu a:hover { background: #2a414b; }
+        .contact-studio .dropdown-menu a:focus-visible { outline-offset: -3px; }
+
+        .studio-main { padding: clamp(1.1rem, 3.4vw, 2.45rem) 0 0; }
+        .studio-hero {
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+            align-items: center;
+            gap: clamp(.4rem, 2vw, 1.45rem);
+            overflow: hidden;
+            padding: clamp(1.1rem, 2.5vw, 1.9rem) clamp(1.4rem, 4.4vw, 3.15rem);
+            border: 1px solid #496572;
+            border-radius: .85rem;
+            background:
+                radial-gradient(ellipse at 76% 56%, #315463aa, transparent 67%),
+                linear-gradient(120deg, #18232b 20%, #1b2c34 100%);
+            box-shadow: 0 25px 65px #080d12a3, inset 0 1px #bde7ee22;
+        }
+        .studio-hero::before {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background:
+                linear-gradient(90deg, transparent, #b1ecf083 70%, #b1ecf022) top / 100% 1px no-repeat,
+                radial-gradient(circle, #aac2cb22 .75px, transparent .85px) right top / 9px 9px;
+            mask-image: linear-gradient(90deg, #0002, #000 72%);
+        }
+        .studio-kicker, .studio-index {
+            color: var(--studio-accent);
+            font: 550 .72rem / 1.4 var(--studio-mono);
+            letter-spacing: .13em;
+            text-transform: uppercase;
+        }
+        .studio-kicker {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            margin: 0 0 .85rem;
+        }
+        .studio-kicker::before {
+            content: '';
+            width: .42rem;
+            height: .42rem;
+            flex: 0 0 .42rem;
+            border-radius: 50%;
+            background: #a4edf4;
+            box-shadow: 0 0 .9rem #8be8f4aa;
+        }
+        .studio-hero h1 {
+            margin: 0;
+            font-size: clamp(3.15rem, 8vw, 6.6rem);
+            font-weight: 650;
+            line-height: .97;
+            letter-spacing: -.075em;
+        }
+        .studio-intro {
+            max-width: 31ch;
+            margin: 1.05rem 0 0;
+            color: var(--studio-muted);
+            line-height: 1.55;
+        }
+        .studio-printer {
+            display: block;
+            width: 100%;
+            height: auto;
+            justify-self: center;
+        }
+        #printer-filament { filter: drop-shadow(0 3px 0 #135061); }
+
+        .studio-panels {
+            display: grid;
+            grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+            align-items: start;
+            gap: 1.1rem;
+            margin-top: 1.1rem;
+        }
+        .studio-panel {
+            min-width: 0;
+            padding: clamp(1.15rem, 3vw, 2rem);
+            border: 1px solid var(--studio-line);
+            border-radius: .7rem;
+            background: var(--studio-panel);
+            box-shadow: 0 14px 36px #080e134f;
+        }
+        .studio-index { display: block; margin: 0 0 .36rem; }
+        .studio-panel h2 { margin: 0 0 1.15rem; font-size: 1.33rem; font-weight: 650; }
+        .studio-channels { display: grid; gap: .6rem; padding: 0; margin: 0; list-style: none; }
+        .studio-channel {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .68rem .75rem;
+            border: 1px solid #344d59;
+            border-radius: .45rem;
+            background: #152026;
+            color: var(--studio-ink);
+            text-decoration: none;
+            font-size: .95rem;
+            font-weight: 600;
+        }
+        .studio-channel:hover { border-color: #6c9dab; background: #233842; }
+        .studio-channel-icon {
+            display: grid;
+            width: 2.05rem;
+            flex: 0 0 2.05rem;
+            aspect-ratio: 1;
+            place-items: center;
+            border: 1px solid #3b5764;
+            border-radius: .32rem;
+            background: #273d46;
+            color: #c4f2f4;
+        }
+        .studio-channel-icon :is(svg, img) { width: 1.15rem; height: 1.15rem; object-fit: contain; }
+        .studio-channel-text { min-width: 0; overflow-wrap: anywhere; }
+        .studio-address { display: block; margin-top: .2rem; color: var(--studio-muted); font-size: .83rem; font-weight: 450; }
+        .studio-channel-arrow { margin-left: auto; color: var(--studio-accent); }
+
+        .studio-form { display: grid; gap: .8rem; }
+        .studio-form label { display: block; margin-bottom: .42rem; color: var(--studio-ink); font-size: .91rem; font-weight: 570; }
+        .studio-form :is(input, textarea) {
+            display: block;
+            width: 100%;
+            padding: .75rem .85rem;
+            border: 1px solid #426473;
+            border-radius: .4rem;
+            background: #10191f;
+            color: var(--studio-ink);
+            font: inherit;
+        }
+        .studio-form :is(input, textarea)::placeholder { color: #91aab3; }
+        .studio-form textarea { min-height: 7.2rem; resize: vertical; }
+        .studio-send {
+            justify-self: start;
+            min-height: 2.85rem;
+            min-width: 7rem;
+            padding: .65rem 1.2rem;
+            border: 1px solid #c7f1f5;
+            border-radius: .4rem;
+            background: linear-gradient(150deg, #c6f2f5, #8ddce8);
+            color: #102329;
+            font: 700 .93rem system-ui, sans-serif;
+        }
+        .studio-send:hover { background: #dcf7f9; }
+
+        .contact-studio .site-footer {
+            background: #172128;
+            border-top-color: var(--studio-line);
+            color: var(--studio-muted);
+        }
+        .contact-studio .site-footer::before { background: radial-gradient(ellipse at 28% 0%, #8cd8e329, transparent 70%); }
+        .contact-studio .site-footer .footer-brand { color: var(--studio-ink); }
+        .contact-studio .site-footer .footer-links a { background: #1f3037; border-color: #3e6170; color: #d2e8ee; }
+        .contact-studio .site-footer .footer-links a:hover {
+            border-color: #80b0bc;
+            color: var(--studio-ink);
+            box-shadow: 0 10px 26px #080e1349;
+        }
+        .contact-studio .site-footer .footer-links a::after { background: #182930; border-color: #4c6d7a; color: var(--studio-ink); }
+        .contact-studio .site-footer .footer-links a:focus-visible { outline-color: var(--studio-accent); }
+
+        @media (max-width: 680px) {
+            .studio-hero, .studio-panels { grid-template-columns: minmax(0, 1fr); }
+            .studio-hero { gap: .9rem; }
+            .studio-printer { width: min(100%, 460px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .contact-studio .site-footer .footer-links a { transition: none; }
+            .contact-studio .site-footer .footer-links a:hover { transform: none; }
         }
     </style>
 </head>
-<body>
-    <div class="blur-bg"></div>
-    <div class="menu-container">
-        <button class="menu-btn" onclick="toggleMenu()">Menu &#9776;</button>
-        <div class="dropdown-menu" id="dropdownMenu">
-            <a href="index.html">Home</a>
-            <a href="projects.html">Projects</a>
-            <a href="skills.html">Skills</a>
-            <a href="certification.html">Certifications | Awards</a>
-            <a href="resume.html">Resume</a>
-            <a href="contact.html">Contact</a>
+<body class="contact-studio">
+    <header class="studio-top">
+        <a class="studio-brand" href="index.html">
+            <span class="studio-monogram" aria-hidden="true">MH</span>
+            Michael Hess Portfolio
+        </a>
+        <div class="menu-container">
+            <button class="menu-btn" onclick="toggleMenu()">Menu &#9776;</button>
+            <div class="dropdown-menu" id="dropdownMenu">
+                <a href="index.html">Home</a>
+                <a href="projects.html">Projects</a>
+                <a href="skills.html">Skills</a>
+                <a href="certification.html">Certifications | Awards</a>
+                <a href="resume.html">Resume</a>
+                <a href="contact.html">Contact</a>
+            </div>
         </div>
-    </div>
-    <main style="position:relative;z-index:1;">
-        <h1 style="color:#fff;text-align:center;margin-top:5em;">Contact</h1>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:2.5em;margin-top:3em;">
-            <!-- Card 1: Email and Links -->
-            <div style="background:rgba(20,24,34,0.82);border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.18);border:1.5px solid rgba(170,216,255,0.13);padding:2em 2.5em;max-width:420px;width:100%;display:flex;flex-direction:column;align-items:center;">
-                <span style="color:#fff;font-size:1.15em;font-weight:bold;margin-bottom:0.7em;">Email: print.this556@gmail.com</span>
-                <div style="display:flex;flex-direction:column;gap:1em;width:100%;align-items:center;">
-                    <a href="https://www.linkedin.com/in/mike-hess-b53912117" target="_blank" rel="noopener" style="color:#aad8ff;font-size:1.08em;text-decoration:none;display:flex;align-items:center;gap:0.6em;">
-                        <img src="images/InBug-White.png" alt="LinkedIn Logo" style="width:28px;height:28px;vertical-align:middle;" loading="lazy" decoding="async" />LinkedIn
-                    </a>
-                    <a href="https://github.com/printthis556" target="_blank" rel="noopener" style="color:#aad8ff;font-size:1.08em;text-decoration:none;display:flex;align-items:center;gap:0.6em;">
-                        <img src="images/github-mark-white.png" alt="GitHub Logo" style="width:28px;height:28px;vertical-align:middle;" loading="lazy" decoding="async" />GitHub
-                    </a>
-                    <a href="https://www.tiktok.com/@printthis?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" style="color:#aad8ff;font-size:1.08em;text-decoration:none;display:flex;align-items:center;gap:0.6em;">
-                        <img src="images/TikTok-logo-CMYK-Stacked-white-simplified.png" alt="TikTok Logo" style="width:28px;height:28px;vertical-align:middle;" loading="lazy" decoding="async" />TikTok
-                    </a>
-                </div>
+    </header>
+
+    <main class="studio-main">
+        <section class="studio-hero" aria-labelledby="studio-title">
+            <div>
+                <p class="studio-kicker">PrintThis workshop</p>
+                <h1 id="studio-title">Contact</h1>
+                <p class="studio-intro">Reach out about technical operations, application support, or software projects. Follow Print This for my latest 3D-printing builds.</p>
             </div>
-            <!-- Card 2: Contact Form -->
-            <div style="background:rgba(20,24,34,0.82);border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.18);border:1.5px solid rgba(170,216,255,0.13);padding:2em 2.5em;max-width:420px;width:100%;display:flex;flex-direction:column;align-items:center;">
-                <form method="POST" action="https://formsubmit.co/print.this556@gmail.com" style="width:100%;display:flex;flex-direction:column;gap:1em;">
-                    <h3 style="color:#fff;text-align:center;margin:0 0 0.5em 0;">Contact Me</h3>
-                    <label for="viewerEmail" style="color:#eaf6ff;font-size:1em;">Your Email</label>
-                    <input type="email" id="viewerEmail" name="email" required placeholder="you@email.com" style="width:100%;padding:0.7em;border-radius:8px;border:1px solid #aad8ff;margin-bottom:0.5em;">
-                    <label for="viewerMsg" style="color:#eaf6ff;font-size:1em;">Message</label>
-                    <textarea id="viewerMsg" name="message" rows="4" required placeholder="Your message..." style="width:100%;padding:0.7em;border-radius:8px;border:1px solid #aad8ff;margin-bottom:0.5em;"></textarea>
-                    <button type="submit" style="width:100%;padding:0.8em;border-radius:8px;background:#aad8ff;color:#142022;font-weight:bold;border:none;cursor:pointer;">Send</button>
+            <svg class="studio-printer" viewBox="0 0 620 390" width="620" height="390" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="printer-metal" x2="0" y2="1">
+                        <stop stop-color="#52636c" />
+                        <stop offset=".15" stop-color="#293840" />
+                        <stop offset=".57" stop-color="#202c33" />
+                        <stop offset="1" stop-color="#10181d" />
+                    </linearGradient>
+                    <linearGradient id="printer-upright">
+                        <stop stop-color="#35454f" />
+                        <stop offset=".2" stop-color="#1e2a32" />
+                        <stop offset=".65" stop-color="#18242b" />
+                        <stop offset="1" stop-color="#394b55" />
+                    </linearGradient>
+                    <linearGradient id="printer-bed" x2="1" y2="1">
+                        <stop stop-color="#39454b" />
+                        <stop offset="1" stop-color="#202c33" />
+                    </linearGradient>
+                    <linearGradient id="printer-tag" x2="0" y2="1">
+                        <stop stop-color="#33434a" />
+                        <stop offset="1" stop-color="#202e34" />
+                    </linearGradient>
+                    <radialGradient id="printer-task-glow">
+                        <stop stop-color="#ebfbff" stop-opacity=".86" />
+                        <stop offset=".28" stop-color="#b9f7ff" stop-opacity=".47" />
+                        <stop offset=".68" stop-color="#6bd1e9" stop-opacity=".16" />
+                        <stop offset="1" stop-color="#6bd1e9" stop-opacity="0" />
+                    </radialGradient>
+                    <pattern id="printer-bed-grid" width="19" height="19" patternUnits="userSpaceOnUse">
+                        <path d="M19 0H0V19" fill="none" stroke="#91b2bf" stroke-opacity=".23" />
+                    </pattern>
+                    <filter id="printer-floor-shadow" x="-16%" y="-120%" width="132%" height="340%">
+                        <feGaussianBlur stdDeviation="11" />
+                    </filter>
+                    <g id="printer-fastener">
+                        <circle r="4.25" fill="#11191e" stroke="#59707b" />
+                        <path d="m-1.6 1 3.2-2" stroke="#90a1a7" stroke-width=".9" stroke-linecap="round" />
+                    </g>
+                </defs>
+
+                <ellipse cx="313" cy="354" rx="266" ry="19" fill="#05090c" opacity=".82" filter="url(#printer-floor-shadow)" />
+
+                <!-- Filament spool and frame -->
+                <path d="M171 73V53h42v20" fill="none" stroke="#293b45" stroke-width="10" />
+                <circle cx="216" cy="45" r="35" fill="#15222a" stroke="#49606d" stroke-width="2" />
+                <circle cx="207" cy="45" r="34" fill="#23333b" stroke="#66828f" stroke-width="2" />
+                <circle cx="207" cy="45" r="26" fill="#24505c" stroke="#79d9e5" stroke-width="2" />
+                <circle cx="207" cy="45" r="21" fill="none" stroke="#78d5e2" stroke-width="5" stroke-dasharray=".8 1.8" opacity=".72" />
+                <circle cx="207" cy="45" r="12" fill="#1b2a32" stroke="#537d8d" />
+                <circle cx="207" cy="45" r="5.5" fill="#101a20" stroke="#94adba" />
+                <path d="M235 35c30-2 46 9 60 38l16 29" fill="none" stroke="#8bdded" stroke-width="2" stroke-linecap="round" />
+                <path d="M83 76l24-12h454l-17 12Z" fill="#344550" stroke="#516872" />
+                <path d="M544 77l17-13v267l-17 11Z" fill="#131e25" stroke="#3a4e59" />
+                <path d="M83 77h23v265H83zM521 77h24v265h-24z" fill="url(#printer-upright)" stroke="#4a606b" />
+                <path d="M94 102v220m438-220v220" stroke="#111a20" stroke-width="3" />
+                <path d="M83 77h462v25H83z" fill="url(#printer-metal)" stroke="#4b6572" />
+                <path d="M105 95h418" stroke="#10191e" stroke-width="2" />
+                <path d="M112 97h141" stroke="#61a8bd" stroke-opacity=".55" />
+                <use href="#printer-fastener" x="94" y="88" />
+                <use href="#printer-fastener" x="533" y="88" />
+                <use href="#printer-fastener" x="94" y="325" />
+                <use href="#printer-fastener" x="533" y="325" />
+                <text x="107" y="91" fill="#9bb4bf" font-family="ui-monospace, monospace" font-size="8.5" letter-spacing="1.4">PRINTTHIS WORKSHOP</text>
+                <path d="M311 98v9" stroke="#6b8290" stroke-width="6" stroke-linecap="round" />
+
+                <!-- Base and textured build plate -->
+                <path d="M69 339h492l-16 23H84Z" fill="url(#printer-metal)" stroke="#47606d" />
+                <path d="M84 360h461v8H84z" fill="#131c23" />
+                <path d="M100 351h66m13 0h16m13 0h16" stroke="#6a8793" stroke-opacity=".56" stroke-width="2" stroke-linecap="round" />
+                <rect x="484" y="344" width="45" height="12" rx="2" fill="#0d171d" stroke="#46606b" />
+                <path d="M492 350h13" stroke="#8ae3ed" stroke-width="1.3" stroke-linecap="round" />
+                <circle cx="520" cy="350" r="1.7" fill="#bdfaff" />
+                <path d="M140 268h365l-51.6 72H88.4v7h365l51.6-72v-7" fill="#18242a" stroke="#5c7580" />
+                <g id="printer-plane" transform="matrix(1 0 -.43 .6 140 268)">
+                    <rect width="365" height="120" fill="url(#printer-bed)" stroke="#7c9aa3" />
+                    <rect x="5" y="6" width="355" height="108" fill="url(#printer-bed-grid)" />
+                    <path d="M25 24h307l14 12v57l-14 12H25l-13-12V36Z" transform="translate(0 5)" fill="#151e24" stroke="#38505c" />
+                    <path d="M25 24h307l14 12v57l-14 12H25l-13-12V36Z" fill="url(#printer-tag)" stroke="#74939f" />
+                    <path d="M28 29h301l11 10v51l-11 10H28l-10-10V39Z" fill="none" stroke="#a8c2cb" stroke-opacity=".26" />
+                    <circle cx="26" cy="64" r="4.2" fill="#171f24" stroke="#5f8492" />
+                    <circle cx="332" cy="64" r="4.2" fill="#171f24" stroke="#5f8492" />
+                    <ellipse id="printer-light" cx="340" cy="62" rx="60" ry="40" fill="url(#printer-task-glow)" />
+                    <g id="printer-filament" fill="none" stroke="#85ecf4" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M40 79V43H56Q65 43 65 52Q65 61 56 61H40" />
+                        <path d="M74 79V43H89Q98 43 98 52Q98 61 89 61H74" />
+                        <path d="M86 61l13 18" />
+                        <path d="M111 43v36" />
+                        <path d="M124 79V43l26 36V43" />
+                        <path d="M160 43h26" />
+                        <path d="M173 43v36" />
+                        <path d="M193 43h26" />
+                        <path d="M206 43v36" />
+                        <path d="M229 43v36" />
+                        <path d="M253 43v36" />
+                        <path d="M229 61h24" />
+                        <path d="M269 43v36" />
+                        <path d="M306 45q-4-2-13-2-11 0-11 9 0 8 11 9 13 1 13 10 0 8-12 8h-12" />
+                    </g>
+                </g>
+
+                <!-- Rail and carriage move with the toolpath -->
+                <path id="printer-feed" d="M311 106c65 0 109 60 142.34 133.2" fill="none" stroke="#7fd9e4" stroke-width="2" stroke-linecap="round" />
+                <g id="printer-rail" transform="translate(0 305.2)">
+                    <path d="M99-68h431v17H99z" fill="url(#printer-metal)" stroke="#5b7784" />
+                    <path d="M105-58h418" stroke="#142229" stroke-width="2" />
+                    <path d="M106-65h417" stroke="#819daa" stroke-opacity=".5" />
+                </g>
+                <g id="printer-head" transform="translate(453.34 305.2)">
+                    <path d="M-19-70h39l6 9h-51Z" fill="#3a525e" stroke="#6f8d99" />
+                    <path d="M-26-63h52v33l-7 9h-38l-7-9Z" fill="url(#printer-metal)" stroke="#7a929c" />
+                    <circle cy="-44" r="13" fill="#111c23" stroke="#607984" />
+                    <path d="M-8-48H8m-9 4H9m-17 4H8" stroke="#6b8792" stroke-width="1.3" />
+                    <circle cy="-44" r="2.5" fill="#7e9da8" />
+                    <path d="M-8-21H8v11L2 0h-4l-6-10Z" fill="#b39162" stroke="#edc895" />
+                    <path d="M-13-18h2m22 0h2" stroke="#d7fbff" stroke-width="2.6" stroke-linecap="round" />
+                    <path d="M-3-.25h6" stroke="#e3ffff" stroke-width="1.4" stroke-linecap="round" />
+                </g>
+            </svg>
+        </section>
+
+        <div class="studio-panels">
+            <section class="studio-panel" aria-labelledby="studio-channels-title">
+                <span class="studio-index" aria-hidden="true">01 / Channels</span>
+                <h2 id="studio-channels-title">Find me</h2>
+                <ul class="studio-channels">
+                    <li>
+                        <a class="studio-channel" href="mailto:print.this556@gmail.com">
+                            <span class="studio-channel-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                                    <path d="m4 7 8 6 8-6" />
+                                </svg>
+                            </span>
+                            <span class="studio-channel-text">Email <span class="studio-address">print.this556@gmail.com</span></span>
+                            <span class="studio-channel-arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="studio-channel" href="https://www.linkedin.com/in/mike-hess-b53912117" target="_blank" rel="noopener">
+                            <span class="studio-channel-icon" aria-hidden="true"><img src="images/InBug-White.png" alt="LinkedIn Logo" loading="lazy" decoding="async"></span>
+                            <span class="studio-channel-text">LinkedIn</span>
+                            <span class="studio-channel-arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="studio-channel" href="https://github.com/printthis556" target="_blank" rel="noopener">
+                            <span class="studio-channel-icon" aria-hidden="true"><img src="images/github-mark-white.png" alt="GitHub Logo" loading="lazy" decoding="async"></span>
+                            <span class="studio-channel-text">GitHub</span>
+                            <span class="studio-channel-arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="studio-channel" href="https://www.tiktok.com/@printthis" target="_blank" rel="noopener">
+                            <span class="studio-channel-icon" aria-hidden="true"><img src="images/TikTok-logo-CMYK-Stacked-white-simplified.png" alt="TikTok Logo" loading="lazy" decoding="async"></span>
+                            <span class="studio-channel-text">Print This on TikTok</span>
+                            <span class="studio-channel-arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="studio-panel" aria-labelledby="studio-form-title">
+                <span class="studio-index" aria-hidden="true">02 / Message</span>
+                <h2 id="studio-form-title">Contact Me</h2>
+                <form class="studio-form" method="POST" action="https://formsubmit.co/print.this556@gmail.com" aria-labelledby="studio-form-title">
+                    <div>
+                        <label for="viewerEmail">Your Email</label>
+                        <input type="email" id="viewerEmail" name="email" required placeholder="you@email.com">
+                    </div>
+                    <div>
+                        <label for="viewerMsg">Message</label>
+                        <textarea id="viewerMsg" name="message" rows="4" required placeholder="Your message..."></textarea>
+                    </div>
+                    <button class="studio-send" type="submit">Send</button>
                 </form>
-            </div>
+            </section>
         </div>
     </main>
+
     <footer class="site-footer">
         <div class="footer-inner">
             <div class="footer-brand">Michael Hess</div>
@@ -137,6 +506,78 @@
                 }
             }
         });
+    </script>
+    <script>
+        const printer = document.querySelector('.studio-printer');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const plane = printer.querySelector('#printer-plane').transform.baseVal.getItem(0).matrix;
+            const head = printer.querySelector('#printer-head');
+            const rail = printer.querySelector('#printer-rail');
+            const feed = printer.querySelector('#printer-feed');
+            const light = printer.querySelector('#printer-light');
+            const park = new DOMPoint(340, 62);
+            const segments = [];
+            let previous = park;
+
+            function travelTo(point) {
+                // Travel moves take less time and leave the filament on the plate untouched.
+                const length = Math.hypot(point.x - previous.x, point.y - previous.y) * .42;
+                if (length > 0) segments.push({ length, from: previous, to: point });
+                previous = point;
+            }
+
+            for (const path of printer.querySelectorAll('#printer-filament path')) {
+                const length = path.getTotalLength();
+                travelTo(path.getPointAtLength(0));
+                segments.push({ path, length });
+                path.style.strokeDasharray = `${length} ${length}`;
+                path.style.strokeDashoffset = length;
+                previous = path.getPointAtLength(length);
+            }
+            travelTo(park);
+
+            const distance = segments.reduce((sum, segment) => sum + segment.length, 0);
+            const duration = 4400;
+            let started;
+            let index = 0;
+            let completed = 0;
+
+            function printFrame(now) {
+                started ??= now;
+                const progress = Math.min((now - started) / duration, 1);
+                const position = distance * progress;
+                while (index < segments.length - 1 && position >= completed + segments[index].length) {
+                    const segment = segments[index++];
+                    if (segment.path) segment.path.style.strokeDashoffset = 0;
+                    completed += segment.length;
+                }
+
+                const segment = segments[index];
+                const offset = Math.min(position - completed, segment.length);
+                let point;
+                if (segment.path) {
+                    segment.path.style.strokeDashoffset = segment.length - offset;
+                    point = segment.path.getPointAtLength(offset);
+                } else {
+                    const fraction = offset / segment.length;
+                    point = new DOMPoint(
+                        segment.from.x + (segment.to.x - segment.from.x) * fraction,
+                        segment.from.y + (segment.to.y - segment.from.y) * fraction,
+                    );
+                }
+
+                const { x, y } = point.matrixTransform(plane);
+                head.setAttribute('transform', `translate(${x} ${y})`);
+                rail.setAttribute('transform', `translate(0 ${y})`);
+                feed.setAttribute('d', `M311 106 C355 114 ${x + 24} ${y - 125} ${x} ${y - 66}`);
+                light.setAttribute('cx', point.x);
+                light.setAttribute('cy', point.y);
+
+                if (progress < 1) requestAnimationFrame(printFrame);
+            }
+
+            requestAnimationFrame(printFrame);
+        }
     </script>
 </body>
 </html>

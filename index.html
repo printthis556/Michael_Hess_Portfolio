@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="preload" as="image" href="images/Lightning background (1)-optimized.webp" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Michael Hess's Portfolio</title>
+    <title>Michael Hess | Technical Operations &amp; Software Engineering Student</title>
+    <meta name="description" content="Michael Hess's portfolio: technical operations, business systems, software engineering projects, and 3D printing." />
     <!-- If you prefer external CSS, move everything inside <style> to style.css and keep this link -->
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="prototypes/circuit-intro/effects.css" />
+    <script src="assets/circuit-intro.js" defer></script>
     <style>
         /* Extra spacing between About and Projects sections */
         #about.section {
@@ -58,46 +60,33 @@
             transform: scale(1.06);
         }
         /* ===== Base / Background ===== */
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; color-scheme: dark; }
         body {
-            font-family: Arial, sans-serif;
+            font-family: system-ui, sans-serif;
             margin: 0;
             padding: 0;
-            background: url('images/Lightning background (1)-optimized.webp') no-repeat center center fixed;
-            background-size: cover;
-            color: #333;
+            background: #0a090c;
+            color: #f9f5f6;
         }
-
-        /* ===== Blur overlay (toggles on when #about is in view) ===== */
-        .blur-overlay {
-            position: fixed; inset: 0; pointer-events: none;
-            backdrop-filter: blur(0px);
-            -webkit-backdrop-filter: blur(0px);
-            background: rgba(12,16,24,0);
-            transition: backdrop-filter .6s ease, -webkit-backdrop-filter .6s ease, background .6s ease;
-            z-index: 2; /* keep this under your foreground content */
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid #ff707e;
+            outline-offset: 4px;
         }
-        .blur-overlay.active {
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            background: rgba(12,16,24,.35);
-        }
-        /* Fallback if backdrop-filter is unsupported */
-        .no-backdrop .blur-overlay.active { background: rgba(12,16,24,.55); }
 
         /* ===== Menu ===== */
-        .menu-container { position: absolute; top: 20px; right: 30px; z-index: 1000; }
+        .menu-container { position: absolute; top: 2rem; right: clamp(1.5rem, 4vw, 3.25rem); z-index: 1000; }
         .menu-btn {
-            background: transparent; color: #fff; border: none; padding: .7em 1.2em; font-size: 1.1em; border-radius: 4px; cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: background .2s, opacity .2s; opacity: 1;
+            background: #180b12; color: #f9f5f6; border: 1px solid #6b2839;
+            padding: .65rem 1rem; font-size: .9rem; border-radius: 999px;
+            transition: border-color .2s;
         }
-        .menu-btn:hover { background: rgba(34,34,34,0.3); opacity: .7; }
+        .menu-btn:hover { background: #180b12; border-color: #ff707e; }
         .dropdown-menu {
             display: none;
             position: absolute;
             right: 0;
             top: 110%;
-            background: rgba(20,24,34,0.97);
+            background: #160e16;
             min-width: 180px;
             box-shadow: 0 10px 35px rgba(0,0,0,.35);
             border-radius: 18px;
@@ -114,49 +103,87 @@
             font-size: 1.08em;
         }
         .dropdown-menu a:hover {
-            background: rgba(34, 48, 68, 0.92);
-            color: #aad8ff;
+            background: #31121f;
+            color: #ff929a;
         }
 
-        /* ===== Hero / Centerpiece ===== */
+        /* ===== Opening ===== */
         .centerpiece {
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            min-height: 100vh; height: 100vh; width: 100vw; position: relative; top: -7vh; left: 0; z-index: 10;
+            position: relative;
+            inset: auto;
+            z-index: 10;
+            display: grid;
+            place-items: center;
+            box-sizing: border-box;
+            width: 100%;
+            height: auto;
+            min-height: 100vh;
+            min-height: 100svh;
+            padding: 5rem 1.25rem;
+            text-align: center;
         }
-        .name-block { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 500px; margin: 0 auto; }
-        .name-line { width: 60%; border: none; border-top: 2px solid #fff; margin: 18px 0; opacity: .7; }
-        .main-name {
-            color: #fff; font-size: 2.5em; font-weight: 700; margin: 0; letter-spacing: 2px;
-            text-shadow: 0 4px 16px rgba(0,0,0,.7), 0 1.5px 0 #222, 0 .5px 0 #222;
-            -webkit-box-reflect: below .15em linear-gradient(transparent, rgba(255,255,255,.05));
+        .name-block { display: block; max-width: 65rem; }
+        .hero-eyebrow {
+            margin: 0;
+            color: #ff8a97;
+            font: 600 .74rem ui-monospace, monospace;
+            letter-spacing: .21em;
+            text-transform: uppercase;
         }
-        .brief-desc {
-            color: #fff; font-size: .95em; margin-top: 10px; text-align: center; opacity: .95;
-            text-shadow: 0 2px 8px rgba(0,0,0,.7), 0 1px 0 #222;
-            -webkit-box-reflect: below .1em linear-gradient(transparent, rgba(255,255,255,.04));
-            white-space: nowrap;
+        .circuit-name {
+            margin: .65rem 0;
+            font-size: clamp(3rem, 9vw, 8rem);
+            line-height: .97;
+            letter-spacing: -.065em;
+            text-shadow: 0 4px 60px #550c24;
         }
-
-        /* ===== Learn More prompt ===== */
-        .learn-more-container { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; z-index: 100; text-decoration: none; }
-        .learn-more-text { font-size: 1.2em; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.5); margin-bottom: .2em; letter-spacing: 1px; }
-        .down-arrow { font-size: 2.2em; color: #fff; animation: bounce 1.2s infinite; text-shadow: 0 2px 8px rgba(0,0,0,.5); }
-        @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(12px); } }
+        .circuit-subtitle {
+            margin: 1.15rem auto 0;
+            color: #d4c9cf;
+            line-height: 1.6;
+            white-space: normal;
+        }
+        .circuit-subtitle span { padding: 0 .25em; color: #ff697e; }
+        .learn-more-container {
+            position: absolute;
+            bottom: clamp(2.25rem, 7vh, 4rem);
+            display: inline-flex;
+            flex-direction: row;
+            align-items: center;
+            gap: .6rem;
+            padding: .75rem 1.05rem;
+            color: #f9f5f6;
+            background: #180b12;
+            border: 1px solid #6b2839;
+            border-radius: 999px;
+            text-decoration: none;
+        }
+        .learn-more-container:hover { border-color: #ff707e; }
+        .learn-more-text { margin: 0; font-size: .85rem; letter-spacing: normal; }
+        .down-arrow { color: #ff8a97; font-size: 1rem; animation: none; }
 
         /* ===== Generic sections ===== */
         section.section { min-height: 100vh; display: grid; place-items: center; padding: 6rem 1.25rem 3rem; position: relative; }
 
-        /* ===== Bio card (foreground over the blur) ===== */
-        .bio-wrap { width: min(900px, 92vw); }
+        /* ===== Bio card ===== */
+        .bio-wrap { width: min(900px, 100%); }
         .bio-card {
-            background: rgba(20,24,34,.75); color: #fff; border: 1px solid rgba(255,255,255,.12);
+            background: #120e14ee; color: #fff; border: 1px solid #542635;
             border-radius: 22px; padding: clamp(1.25rem, 2.5vw, 2rem);
             box-shadow: 0 10px 35px rgba(0,0,0,.35);
             backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-            position: relative; z-index: 3; /* sits above overlay */
+            position: relative; z-index: 3;
         }
         .bio-card h2 { margin: 0 0 .25rem; font-size: clamp(1.6rem, 3.5vw, 2.25rem); }
         .bio-card p { margin: .4rem 0 0; color: rgba(255,255,255,.9); }
+
+        .career-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+            gap: 1.25rem 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .career-highlights h3 { margin: 0; font-size: 1.05rem; }
 
         /* Buttons (generic) */
         button { padding: .5em 1em; font-size: 1em; border: none; border-radius: 4px; background: #007bff; color: #fff; cursor: pointer; }
@@ -231,23 +258,51 @@
           background: #0056b3;
         }
 
-        /* Hide learn more arrow when a card is visible */
-        .hide-learn-more {
-            opacity: 0 !important;
-            pointer-events: none !important;
-            transition: opacity 0.4s;
+        /* ===== Circuit footer ===== */
+        .site-footer {
+            background: #120e14;
+            color: #d4c9cf;
+            border-top-color: #542635;
+        }
+        .site-footer::before {
+            background:
+                linear-gradient(90deg, transparent, #9a3445, transparent) top center / min(100%, 1100px) 1px no-repeat,
+                radial-gradient(ellipse at 14% 0%, #31121f, transparent 65%);
+        }
+        .site-footer .footer-links a {
+            background: #180b12;
+            color: #f9f5f6;
+            border-color: #6b2839;
+        }
+        .site-footer .footer-links a:hover,
+        .site-footer .footer-links a:focus-visible {
+            color: #ff929a;
+            border-color: #ff707e;
+        }
+        .site-footer .footer-links a:hover {
+            box-shadow: 0 10px 26px rgba(0,0,0,.3), 0 0 0 2px #ff707e26;
+        }
+        .site-footer .footer-links a::after {
+            background: #160e16;
+            color: #f9f5f6;
+            border-color: #6b2839;
+        }
+        .site-footer .footer-links a:focus-visible { outline-color: #ff707e; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
         }
     </style>
 </head>
 <body>
-    <!-- Blur overlay: will turn on (blur) when the About section is in view -->
-    <div class="blur-overlay" id="blurOverlay" aria-hidden="true"></div>
+    <div id="circuit-intro" aria-hidden="true"></div>
 
     <!-- Menu Button -->
     <div class="menu-container">
         <button class="menu-btn" onclick="toggleMenu()">Menu &#9776;</button>
         <div class="dropdown-menu" id="dropdownMenu">
             <a href="index.html">Home</a>
+            <a href="#career">Career Highlights</a>
             <a href="projects.html">Projects</a>
             <a href="skills.html">Skills</a>
             <a href="certification.html">Certifications | Awards</a>
@@ -259,44 +314,90 @@
     <!-- Hero / Top Section -->
     <main class="centerpiece" id="home">
         <div class="name-block">
-            <hr class="name-line" />
-            <h1 class="main-name">Michael Hess</h1>
-            <hr class="name-line" />
-            <p class="brief-desc">WEB DEVELOPMENT | SOFTWARE ENGINEERING | CONTENT CREATION</p>
+            <p class="hero-eyebrow">Portfolio</p>
+            <h1 class="circuit-name">Michael Hess</h1>
+            <p class="circuit-subtitle">Technical operations <span>·</span> Software engineering student <span>·</span> 3D printing</p>
         </div>
+        <a class="learn-more-container" href="#about" aria-label="Scroll to About">
+            <span class="learn-more-text">Learn More</span>
+            <span class="down-arrow" aria-hidden="true">&#8595;</span>
+        </a>
     </main>
 
-    <!-- Learn More (anchors down to the About section) -->
-    <a class="learn-more-container" href="#about" aria-label="Scroll to About">
-        <span class="learn-more-text">Learn More</span>
-        <span class="down-arrow">&#8595;</span>
-    </a>
-
-    <!-- About section (activates blur on scroll) -->
+    <!-- About section -->
     <section id="about" class="section" aria-label="About Me">
         <div class="bio-wrap">
                     <article class="bio-card">
                         <img src="images/The Best Profile Pic.jpg" alt="Profile picture of Michael Hess" class="profile-pic" loading="lazy" decoding="async" />
                         <h2>About Me</h2>
                         <p class="about-bio">
-Hi, I’m Michael Hess — I work at the crossroads of IT, operations, and software, where small improvements drive big results. At Subaru of Fort Myers, I manage systems and vendors, cut vehicle check-in times by ~40%, and reduced service costs by ~15%.                        </p>
+                            At Subaru of Fort Myers, I serve as the Facility Leader in a functional capacity. I support dealership applications and equipment, coordinate vendors and facilities projects, and improve workflows such as vehicle intake and inventory tracking.
+                        </p>
                         <p class="about-bio">
-I’m also a software engineering student focused on C/C++, Python, and front-end web development. I enjoy the creative side of coding—designing intuitive UIs, simplifying workflows, and turning ideas into tools that feel both useful and satisfying.                        </p>
+                            I’m pursuing a B.S. in Software Engineering at Florida Gulf Coast University. I like building front-end interfaces and tools that make everyday work easier, especially when I can draw on problems I’ve handled firsthand.
+                        </p>
                         <p class="about-bio">
-On the creative side, I run a TikTok channel featuring 3D prints, AutoCAD builds, and ads. It’s grown into a global community and partnerships, giving me experience in storytelling, editing, and brand collaboration.                       </p>
+                            I still share 3D-printing and design projects through Print This. I grew that community to more than 360,000 followers and fulfilled about 1,000 orders internationally during its commercial phase. Today it’s a passion project.
+                        </p>
                         <p class="about-bio">
-                           Outside of tech, I’m a licensed pilot, where I learned multitasking, clear communication, and calm problem-solving under pressure. I’m now seeking remote roles that blend technical skills, operations expertise, and a service-first mindset.
+                            I also hold an FAA Private Pilot Certificate. I’m interested in application support, software QA, product operations, and technical operations roles, with a preference for remote work or hybrid opportunities in Southwest Florida.
                         </p>
                         <div class="about-links" style="margin-top:2.2em;">
                             <div class="about-links-heading">Links</div>
-                            <a href="https://www.linkedin.com/in/mike-hess-b53912117" class="about-link" target="_blank" rel="noopener"><img src="images/InBug-White.png" alt="Logo 2" class="about-link-logo" loading="lazy" decoding="async" />LinkedIn</a>
-                            <a href="https://github.com/printthis556" class="about-link" target="_blank" rel="noopener"><img src="images/github-mark-white.png" alt="Logo 2" class="about-link-logo" loading="lazy" decoding="async" />GitHub</a>
-                            <a href="https://www.tiktok.com/@printthis?is_from_webapp=1&sender_device=pc" class="about-link"><img src="images/TikTok-logo-CMYK-Stacked-white-simplified.png" alt="Logo 3" class="about-link-logo" loading="lazy" decoding="async" />TikTok</a>
+                            <a href="https://www.linkedin.com/in/mike-hess-b53912117" class="about-link" target="_blank" rel="noopener"><img src="images/InBug-White.png" alt="" class="about-link-logo" loading="lazy" decoding="async" />LinkedIn</a>
+                            <a href="https://github.com/printthis556" class="about-link" target="_blank" rel="noopener"><img src="images/github-mark-white.png" alt="" class="about-link-logo" loading="lazy" decoding="async" />GitHub</a>
+                            <a href="https://www.tiktok.com/@printthis" class="about-link"><img src="images/TikTok-logo-CMYK-Stacked-white-simplified.png" alt="" class="about-link-logo" loading="lazy" decoding="async" />TikTok</a>
                         </div>
                     </article>
         </div>
     </section>
 
+    <section id="career" class="section" aria-labelledby="career-heading">
+        <div class="bio-wrap">
+            <div class="bio-card">
+                <h2 id="career-heading">Career Highlights</h2>
+                <p>
+                    My <strong>Facility Leader</strong> responsibilities cover facilities management and technical operations.
+                    My official HR title is <strong>Sales Lot Porter</strong>. These examples show the work I do across those functions.
+                </p>
+
+                <div class="career-highlights">
+                    <article>
+                        <h3>Vendor spend analysis</h3>
+                        <p>I reviewed about <strong>6,500 transactions</strong> in Excel, flagged anomalies, and summarized spending patterns for leadership.</p>
+                    </article>
+                    <article>
+                        <h3>Shared facility expense allocation</h3>
+                        <p>I reviewed vendor work records and past invoices, then secured agreement from <strong>three dealerships</strong> on how to split the cost of shared fire-protection work.</p>
+                    </article>
+                    <article>
+                        <h3>Facilities inspection</h3>
+                        <p>I coordinated <strong>eight corrective items in two days</strong>, helping raise the inspection score from 82% to a passing 90%.</p>
+                    </article>
+                    <article>
+                        <h3>Commercial HVAC replacements</h3>
+                        <p>I coordinated vendor quotes, scope, and approvals for <strong>two completed commercial HVAC replacements</strong>.</p>
+                    </article>
+                    <article>
+                        <h3>Employee onboarding and application access</h3>
+                        <p>I set up accounts, make approved access changes, and support offboarding in dealership systems including vAuto/iRecon and 1Micro.</p>
+                    </article>
+                    <article>
+                        <h3>Subaru Love Promise Wall</h3>
+                        <p>I measured the space and developed a dimensioned blueprint and concept rendering for the five pillar logos and frames. <strong>Installation is pending.</strong></p>
+                    </article>
+                    <article>
+                        <h3>2027 facilities operating plan</h3>
+                        <p>I was assigned to develop a departmental plan covering preventive maintenance, technology replacements, purchasing controls, and business cases for proposed capital projects. <strong>In development.</strong></p>
+                    </article>
+                    <article>
+                        <h3>Showroom accessory proposal</h3>
+                        <p>I researched accessory packages and compared prices for a showroom display concept. Management supported further development with Parts leadership. <strong>Proposal stage.</strong></p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <script>
         // === Menu toggle ===
@@ -316,39 +417,6 @@ On the creative side, I run a TikTok channel featuring 3D prints, AutoCAD builds
                 }
             }
         });
-
-        // === Scroll → Blur logic for multiple sections & Learn More arrow visibility ===
-        (function() {
-            var overlay = document.getElementById('blurOverlay');
-            var learnMore = document.querySelector('.learn-more-container');
-            var cards = document.querySelectorAll('.bio-card');
-
-            // Backdrop-filter support check for nicer fallback
-            try {
-                if (!CSS.supports('backdrop-filter', 'blur(1px)') && !CSS.supports('-webkit-backdrop-filter', 'blur(1px)')) {
-                    document.documentElement.classList.add('no-backdrop');
-                }
-            } catch (e) { /* older browsers */ }
-
-            // IntersectionObserver callback
-            var io = new IntersectionObserver(function(entries) {
-                var anyCardVisible = entries.some(function(entry) {
-                    return entry.intersectionRatio > 0.3;
-                });
-                if (anyCardVisible) {
-                    overlay.classList.add('active');
-                    if (learnMore) learnMore.classList.add('hide-learn-more');
-                } else {
-                    overlay.classList.remove('active');
-                    if (learnMore) learnMore.classList.remove('hide-learn-more');
-                }
-            }, { threshold: [0, 0.3, 1] });
-
-            // Observe all cards
-            cards.forEach(function(card) {
-                io.observe(card);
-            });
-        })();
     </script>
     <footer class="site-footer">
         <div class="footer-inner">

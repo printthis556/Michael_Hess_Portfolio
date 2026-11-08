@@ -1,52 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="preload" as="image" href="images/Lightning background (1)-optimized.webp" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Certifications | Michael Hess Portfolio</title>
+    <title>Certifications &amp; Awards | Michael Hess Portfolio</title>
+    <meta name="description" content="Michael Hess's aviation, leadership, and Global Career Accelerator credentials." />
     <link rel="stylesheet" href="style.css" />
     <style>
-        .dropdown-menu a:hover {
-            background: rgba(34, 48, 68, 0.92);
-            color: #aad8ff;
+        :root {
+            color-scheme: dark;
+            --flight-base: #0e1016;
+            --flight-surface: #171921;
+            --flight-ink: #fff8ed;
+            --flight-muted: #c9c3ba;
+            --flight-line: #494031;
+            --flight-amber: #f2c786;
         }
-        .dropdown-menu a {
-            color: #fff !important;
-        }
-        .dropdown-menu {
-            background: rgba(20,24,34,0.97);
-            min-width: 180px;
-            box-shadow: 0 10px 35px rgba(0,0,0,.35);
-            border-radius: 18px;
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.12);
-            z-index: 1001;
-        }
-        body {
-            background: url('images/Lightning background (1)-optimized.webp') no-repeat center center fixed;
-            background-size: cover;
-        }
-        .blur-bg {
-            position: fixed; inset: 0; z-index: 0;
-            backdrop-filter: blur(12px);
-            background: rgba(12,16,24,0.45);
-        }
-        .menu-container { position: absolute; top: 20px; right: 30px; z-index: 1000; }
 
-        /* Pop effect for Web Development Certification image */
-        a[href*="credential.net"] img {
-            transition: box-shadow 0.25s, border-color 0.25s, transform 0.2s;
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--flight-base);
+            color: var(--flight-ink);
+            font-family: system-ui, sans-serif;
         }
-        a[href*="credential.net"]:hover img {
-            border-color: #fff;
-            box-shadow: 0 0 0 6px #aad8ff, 0 12px 36px rgba(0,0,0,0.38);
-            transform: scale(1.08);
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--flight-amber);
+            outline-offset: 4px;
+        }
+        .menu-container { top: 2rem; right: clamp(1.5rem, 4vw, 3.25rem); }
+        .menu-btn {
+            padding: .65rem 1rem;
+            background: #171821;
+            border: 1px solid var(--flight-line);
+            border-radius: 999px;
+            font-size: .9rem;
+            transition: border-color .2s;
+        }
+        .menu-btn:hover { background: #171821; border-color: var(--flight-amber); opacity: 1; }
+        .dropdown-menu {
+            min-width: 180px;
+            background: var(--flight-surface);
+            border: 1px solid var(--flight-line);
+            border-radius: 18px;
+            box-shadow: 0 10px 35px #0006;
+        }
+        .dropdown-menu a { padding: .9em 1.3em; color: var(--flight-ink); }
+        .dropdown-menu a:hover, .dropdown-menu a:focus-visible {
+            background: #2c251e;
+            color: var(--flight-amber);
+        }
+
+        .flight-content { padding: 0 0 2rem; }
+        .flight-opening {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            min-height: clamp(30rem, 70vh, 37rem);
+            background:
+                radial-gradient(ellipse 58% 38% at 50% 49%, #6b4b39 0%, #41313a 34%, transparent 96%),
+                linear-gradient(180deg, #0b101a 0%, #1b2032 54%, #0c0e13 88%);
+        }
+        .flight-opening::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 88%, var(--flight-base));
+            pointer-events: none;
+        }
+        .runway-scene {
+            position: absolute;
+            inset: 0 auto 0 50%;
+            width: max(100%, 50rem);
+            height: 100%;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+        .runway-lamps { fill: currentColor; filter: drop-shadow(0 0 3px currentColor); }
+        .runway-edges { color: #f9fbff; }
+        .threshold-lights { color: #63f9aa; }
+        .runway-end-lights { color: #ff655e; }
+        .threshold-flashers {
+            color: #eef8ff;
+            opacity: .12;
+            animation: reil-flash 1s ease-out infinite;
+        }
+        @keyframes reil-flash {
+            0%, 6% { opacity: 1; }
+            19%, 100% { opacity: .12; }
+        }
+        .papi-lamp {
+            color: #ff494c;
+            fill: currentColor;
+            filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 8px currentColor);
+        }
+        .papi-lamp[data-white="true"] { color: #fff7ef; }
+        .flight-heading {
+            position: relative;
+            z-index: 1;
+            max-width: 75rem;
+            margin: 0 auto;
+            padding: clamp(6.25rem, 13vh, 8rem) 1.25rem 1.5rem;
+            text-align: center;
+        }
+        .flight-eyebrow, .log-count, .entry-number {
+            color: var(--flight-amber);
+            font: 600 .75rem ui-monospace, monospace;
+            letter-spacing: .17em;
+            text-transform: uppercase;
+        }
+        .flight-eyebrow { margin: 0; }
+        .flight-heading h1 {
+            margin: .5rem 0 1rem;
+            font-size: clamp(2.8rem, 6.8vw, 6rem);
+            line-height: .98;
+            letter-spacing: -.06em;
+            text-wrap: balance;
+            text-shadow: 0 6px 38px #160e0b88;
+        }
+        .flight-intro {
+            max-width: 32rem;
+            margin: 0 auto;
+            color: var(--flight-muted);
+            line-height: 1.6;
+        }
+
+        .flight-log {
+            position: relative;
+            z-index: 1;
+            width: min(calc(100% - 2rem), 68rem);
+            margin: -1.25rem auto 0;
+        }
+        .log-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: .75rem;
+            margin-bottom: 1.1rem;
+            padding-bottom: .8rem;
+            border-bottom: 1px solid var(--flight-line);
+        }
+        .log-heading h2 {
+            margin: 0;
+            font-size: clamp(1.75rem, 3.6vw, 2.6rem);
+            letter-spacing: -.04em;
+        }
+        .log-count { margin: 0; }
+        .credential-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+            gap: 1rem;
+        }
+        .credential-entry {
+            display: grid;
+            grid-template-columns: 1.45rem 3.5rem minmax(0, 1fr);
+            align-items: center;
+            gap: .9rem;
+            min-width: 0;
+            padding: 1.05rem 1.15rem;
+            background: linear-gradient(145deg, #1d1d25, #13151b);
+            border: 1px solid var(--flight-line);
+            border-radius: 15px;
+            transition: border-color .2s;
+        }
+        .credential-entry:hover, .credential-entry:focus-within { border-color: #a58555; }
+        .credential-entry > a { border-radius: 8px; }
+        .credential-entry img {
+            display: block;
+            width: 3.5rem;
+            height: 3.5rem;
+            object-fit: contain;
+            background: #f3eee5;
+            border-radius: 8px;
+        }
+        .credential-entry h3 {
+            margin: 0 0 .25rem;
+            font-size: 1.05rem;
+            line-height: 1.3;
+        }
+        .credential-entry p {
+            margin: 0;
+            color: var(--flight-muted);
+            font-size: .89rem;
+        }
+
+        .site-footer {
+            background: #181820;
+            color: var(--flight-muted);
+            border-top-color: var(--flight-line);
+        }
+        .site-footer::before {
+            background:
+                linear-gradient(90deg, transparent, #aa8050, transparent) top center / min(100%, 1100px) 1px no-repeat,
+                radial-gradient(ellipse at 15% 0%, #392a22, transparent 65%);
+        }
+        .site-footer .footer-links a {
+            background: var(--flight-surface);
+            color: var(--flight-ink);
+            border-color: var(--flight-line);
+        }
+        .site-footer .footer-links a:hover, .site-footer .footer-links a:focus-visible {
+            color: var(--flight-amber);
+            border-color: var(--flight-amber);
+        }
+        .site-footer .footer-links a:hover {
+            box-shadow: 0 10px 26px #0005, 0 0 0 2px #f2c78626;
+        }
+        .site-footer .footer-links a:focus-visible { outline-color: var(--flight-amber); }
+        .site-footer .footer-links a::after {
+            background: var(--flight-surface);
+            color: var(--flight-ink);
+            border-color: var(--flight-line);
+        }
+
+        @media (max-width: 520px) {
+            .flight-opening { min-height: 31rem; }
+            .runway-scene { width: max(100%, 32rem); }
+            .credential-entry {
+                grid-template-columns: 1.2rem 3rem minmax(0, 1fr);
+                gap: .65rem;
+                padding: .85rem;
+            }
+            .credential-entry img { width: 3rem; height: 3rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .threshold-flashers { animation: none; }
+            .credential-entry, .menu-btn { transition: none; }
         }
     </style>
 </head>
 <body>
-    <div class="blur-bg"></div>
     <div class="menu-container">
         <button class="menu-btn" onclick="toggleMenu()">Menu &#9776;</button>
         <div class="dropdown-menu" id="dropdownMenu">
@@ -58,60 +242,98 @@
             <a href="contact.html">Contact</a>
         </div>
     </div>
-    <main style="position:relative;z-index:1;">
-        <h1 style="color:#fff;text-align:center;margin-top:5em;">Certifications | Awards</h1>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:2.5em;margin-top:3em;">
-            <div style="display:flex;align-items:center;background:rgba(20,24,34,0.82);border-radius:14px;padding:1.2em 2em;box-shadow:0 2px 12px rgba(0,0,0,0.18);max-width:480px;width:100%;">
-                <img src="images/FAA logo.png" alt="FAA Logo" style="width:64px;height:64px;margin-right:1.5em;border-radius:8px;box-shadow:0 0 0 2px #aad8ff;object-fit:contain;" loading="lazy" decoding="async" />
-                <div>
-                    <span style="color:#fff;font-size:1.2em;font-weight:bold;">FAA Private Pilot Certificate</span><br>
-                    <span style="color:#eaf6ff;font-size:0.98em;">Federal Aviation Administration</span>
-                </div>
+    <main class="flight-content">
+        <header class="flight-opening">
+            <svg class="runway-scene" viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <defs>
+                    <linearGradient id="field-shade" x1="0" y1="0" x2="0" y2="1">
+                        <stop stop-color="#171821" />
+                        <stop offset="1" stop-color="#0e1016" />
+                    </linearGradient>
+                    <linearGradient id="tarmac-shade" x1="0" y1="0" x2="0" y2="1">
+                        <stop stop-color="#373039" />
+                        <stop offset="1" stop-color="#171922" />
+                    </linearGradient>
+                </defs>
+                <g fill="#dce4f6" opacity=".42">
+                    <circle cx="95" cy="105" r="1.3" /><circle cx="175" cy="161" r="1" />
+                    <circle cx="263" cy="78" r="1.2" /><circle cx="376" cy="116" r="1" />
+                    <circle cx="523" cy="62" r="1.3" /><circle cx="895" cy="79" r="1" />
+                    <circle cx="1043" cy="114" r="1.4" /><circle cx="1120" cy="73" r="1" />
+                    <circle cx="1242" cy="162" r="1.25" /><circle cx="1341" cy="98" r="1.1" />
+                </g>
+                <path d="M0 309L110 305L181 298L237 302L303 291L365 302L444 304L519 297L595 308L671 312H753L809 304L883 302L956 296L1018 301L1119 288L1189 299L1276 294L1350 303L1440 307V640H0Z" fill="url(#field-shade)" />
+                <path d="M0 313H669M771 313H1440" fill="none" stroke="#b58a59" stroke-dasharray="1 21" stroke-linecap="round" opacity=".57" />
+                <polygon id="runway-tarmac" points="697,325 743,325 991,553 449,553" fill="url(#tarmac-shade)" stroke="#4c4038" stroke-width="1.5" />
+                <path id="runway-centerline" fill="none" stroke="#f5dec3" stroke-width="2.4" opacity=".44" />
+                <g id="runway-edges" class="runway-lamps runway-edges"></g>
+                <g id="threshold-lights" class="runway-lamps threshold-lights"></g>
+                <g id="runway-end-lights" class="runway-lamps runway-end-lights"></g>
+                <g id="threshold-flashers" class="runway-lamps threshold-flashers"></g>
+                <g id="papi-lights" class="papi-lights"></g>
+            </svg>
+            <div class="flight-heading">
+                <p class="flight-eyebrow">Michael Hess · Flight log</p>
+                <h1>Certifications &amp; Awards</h1>
+                <p class="flight-intro">Credentials and milestones in aviation, technology, and leadership.</p>
             </div>
-            <div style="display:flex;align-items:center;background:rgba(20,24,34,0.82);border-radius:14px;padding:1.2em 2em;box-shadow:0 2px 12px rgba(0,0,0,0.18);max-width:480px;width:100%;">
-                <img src="images/NSLS LOGO.webp" alt="NSLS Logo" style="width:64px;height:64px;margin-right:1.5em;border-radius:8px;box-shadow:0 0 0 2px #aad8ff;object-fit:contain;" loading="lazy" decoding="async" />
-                <div>
-                    <span style="color:#fff;font-size:1.2em;font-weight:bold;">National Society of Leadership and Success</span><br>
-                    <span style="color:#eaf6ff;font-size:0.98em;">Inducted Member</span>
-                </div>
+        </header>
+        <section class="flight-log" aria-labelledby="log-title">
+            <div class="log-heading">
+                <h2 id="log-title">Credential log</h2>
+                <p class="log-count">06 entries</p>
             </div>
-            <div style="display:flex;align-items:center;background:rgba(20,24,34,0.82);border-radius:14px;padding:1.2em 2em;box-shadow:0 2px 12px rgba(0,0,0,0.18);max-width:480px;width:100%;">
-                <a href="https://www.credential.net/d6436940-be11-4078-8611-c216a8a3bb6a#acc.KL3uRajx" target="_blank" rel="noopener">
-                    <img src="images/Web development certificate badge.png" alt="Web Development Certificate" style="width:64px;height:64px;margin-right:1.5em;border-radius:8px;box-shadow:0 0 0 2px #aad8ff;object-fit:contain;" loading="lazy" decoding="async" />
-                </a>
-                <div>
-                    <span style="color:#fff;font-size:1.2em;font-weight:bold;">Web Development Certification</span><br>
-                    <span style="color:#eaf6ff;font-size:0.98em;">Global Career Accelerator</span>
-                </div>
+            <div class="credential-grid">
+                <article class="credential-entry">
+                    <span class="entry-number" aria-hidden="true">01</span>
+                    <img src="images/FAA logo.png" alt="FAA Logo" loading="lazy" decoding="async" />
+                    <div>
+                        <h3>FAA Private Pilot Certificate</h3>
+                        <p>Federal Aviation Administration</p>
+                    </div>
+                </article>
+                <article class="credential-entry">
+                    <span class="entry-number" aria-hidden="true">02</span>
+                    <img src="images/NSLS LOGO.webp" alt="NSLS Logo" loading="lazy" decoding="async" />
+                    <div>
+                        <h3>National Society of Leadership and Success</h3>
+                        <p>Inducted Member</p>
+                    </div>
+                </article>
+                <article class="credential-entry">
+                    <span class="entry-number" aria-hidden="true">03</span>
+                    <a href="https://www.credential.net/d6436940-be11-4078-8611-c216a8a3bb6a#acc.KL3uRajx" target="_blank" rel="noopener" aria-label="View Web Development Certification credential"><img src="images/Web development certificate badge.png" alt="Web Development Certificate" loading="lazy" decoding="async" /></a>
+                    <div>
+                        <h3>Web Development Certification</h3>
+                        <p>Global Career Accelerator</p>
+                    </div>
+                </article>
+                <article class="credential-entry">
+                    <span class="entry-number" aria-hidden="true">04</span>
+                    <a href="https://www.credential.net/f566171d-8bc1-4950-9f6b-bbf27e70bb59#acc.56Usb8q4" target="_blank" rel="noopener" aria-label="View Intercultural Communication Skills credential"><img src="images/Intercultural Communications skills cert.png" alt="" loading="lazy" decoding="async" /></a>
+                    <div>
+                        <h3>Intercultural Communication Skills</h3>
+                        <p>Global Career Accelerator</p>
+                    </div>
+                </article>
+                <article class="credential-entry">
+                    <span class="entry-number" aria-hidden="true">05</span>
+                    <a href="https://www.credential.net/9672f1be-6bcf-40b3-af8e-073fca9abe2a#acc.jS3NtfOa" target="_blank" rel="noopener" aria-label="View Artificial Intelligence Professional credential"><img src="images/AI Professional Cert.png" alt="" loading="lazy" decoding="async" /></a>
+                    <div>
+                        <h3>Artificial Intelligence Professional</h3>
+                        <p>Global Career Accelerator</p>
+                    </div>
+                </article>
+                <article class="credential-entry">
+                    <span class="entry-number" aria-hidden="true">06</span>
+                    <a href="https://www.credential.net/1266da53-6b14-45c6-a94b-b0d697505013#acc.D3Gwo4cK" target="_blank" rel="noopener" aria-label="View AI-Powered JavaScript credential"><img src="images/AI-Powered JavaScript cert.png" alt="" loading="lazy" decoding="async" /></a>
+                    <div>
+                        <h3>AI-Powered JavaScript Certification</h3>
+                        <p>Global Career Accelerator</p>
+                    </div>
+                </article>
             </div>
-            <div style="display:flex;align-items:center;background:rgba(20,24,34,0.82);border-radius:14px;padding:1.2em 2em;box-shadow:0 2px 12px rgba(0,0,0,0.18);max-width:480px;width:100%;">
-                <a href="https://www.credential.net/f566171d-8bc1-4950-9f6b-bbf27e70bb59#acc.56Usb8q4" target="_blank" rel="noopener">
-                    <img src="images/Intercultural Communications skills cert.png" alt="Web Development Certificate" style="width:64px;height:64px;margin-right:1.5em;border-radius:8px;box-shadow:0 0 0 2px #aad8ff;object-fit:contain;" loading="lazy" decoding="async" />
-                </a>
-                <div>
-                    <span style="color:#fff;font-size:1.2em;font-weight:bold;">InterCultural Communications Skills Certification</span><br>
-                    <span style="color:#eaf6ff;font-size:0.98em;">Global Career Accelerator</span>
-                </div>
-                </div>
-                 <div style="display:flex;align-items:center;background:rgba(20,24,34,0.82);border-radius:14px;padding:1.2em 2em;box-shadow:0 2px 12px rgba(0,0,0,0.18);max-width:480px;width:100%;">
-                <a href="https://www.credential.net/9672f1be-6bcf-40b3-af8e-073fca9abe2a#acc.jS3NtfOa" target="_blank" rel="noopener">
-                    <img src="images/AI Professional Cert.png" alt="Web Development Certificate" style="width:64px;height:64px;margin-right:1.5em;border-radius:8px;box-shadow:0 0 0 2px #aad8ff;object-fit:contain;" loading="lazy" decoding="async" />
-                </a>
-                <div>
-                    <span style="color:#fff;font-size:1.2em;font-weight:bold;">AI Professional Certification</span><br>
-                    <span style="color:#eaf6ff;font-size:0.98em;">Global Career Accelerator</span>
-                </div>
-            </div>
-             <div style="display:flex;align-items:center;background:rgba(20,24,34,0.82);border-radius:14px;padding:1.2em 2em;box-shadow:0 2px 12px rgba(0,0,0,0.18);max-width:480px;width:100%;">
-                <a href="https://www.credential.net/1266da53-6b14-45c6-a94b-b0d697505013#acc.D3Gwo4cK" target="_blank" rel="noopener">
-                    <img src="images/AI-Powered JavaScript cert.png" alt="Web Development Certificate" style="width:64px;height:64px;margin-right:1.5em;border-radius:8px;box-shadow:0 0 0 2px #aad8ff;object-fit:contain;" loading="lazy" decoding="async" />
-                </a>
-                <div>
-                    <span style="color:#fff;font-size:1.2em;font-weight:bold;">AI-Powered JavaScript Certification</span><br>
-                    <span style="color:#eaf6ff;font-size:0.98em;">Global Career Accelerator</span>
-                </div>
-                </div>
-        </div>
+        </section>
     </main>
     <footer class="site-footer">
         <div class="footer-inner">
@@ -161,6 +383,107 @@
                 }
             }
         });
+    </script>
+    <script>
+        (() => {
+            const scene = document.querySelector('.runway-scene');
+            const tarmac = scene.querySelector('#runway-tarmac');
+            const centerline = scene.querySelector('#runway-centerline');
+            const svgNamespace = 'http://www.w3.org/2000/svg';
+            const runwayLength = 4000;
+            const runwayHalfWidth = 75;
+            const papiStation = 900;
+            const papiHeight = 2.5;
+            const duration = 9500;
+            const lights = [];
+
+            function addLight(groupId, x, station, radius, elevation = 0, aimingAngle = null) {
+                const lamp = document.createElementNS(svgNamespace, 'circle');
+                if (aimingAngle !== null) lamp.classList.add('papi-lamp');
+                scene.querySelector(groupId).append(lamp);
+                lights.push({ lamp, x, station, radius, elevation, aimingAngle });
+            }
+
+            for (let station = 200; station < runwayLength; station += 200) {
+                addLight('#runway-edges', -runwayHalfWidth, station, 1.2);
+                addLight('#runway-edges', runwayHalfWidth, station, 1.2);
+            }
+            for (let x = -runwayHalfWidth; x <= runwayHalfWidth; x += 10) {
+                addLight('#threshold-lights', x, 0, 1.05);
+                addLight('#runway-end-lights', x, runwayLength, 1.5);
+            }
+            addLight('#threshold-flashers', -120, 0, 1.55);
+            addLight('#threshold-flashers', 120, 0, 1.55);
+
+            // Standard 3° PAPI aiming angles, ordered from outboard to inboard.
+            const papiAngles = [2.5, 2 + 50 / 60, 3 + 10 / 60, 3.5];
+            papiAngles.forEach((angle, index) => {
+                addLight('#papi-lights', -215 + index * 30, papiStation, 4.8, papiHeight, angle);
+            });
+
+            // Start slightly high, cross the path, dip slightly low, then correct.
+            const approach = [
+                [0, 3.24], [.15, 3.24], [.31, 3], [.42, 3],
+                [.56, 2.76], [.65, 2.76], [.82, 3], [1, 3],
+            ];
+            function approachAngle(progress) {
+                const next = approach.findIndex(([time], index) => index > 0 && progress <= time);
+                const [start, from] = approach[next - 1];
+                const [end, to] = approach[next];
+                const fraction = (progress - start) / (end - start);
+                const eased = fraction * fraction * (3 - 2 * fraction);
+                return from + (to - from) * eased;
+            }
+
+            function render(progress) {
+                const distance = 1400 - (1400 - 365) * progress;
+                const slope = approachAngle(progress);
+                const eyeHeight = papiHeight + Math.tan(slope * Math.PI / 180) * (distance + papiStation);
+                function project(x, station, elevation = 0) {
+                    const scale = 1320 / (distance + station);
+                    return { x: 720 + x * scale, y: 304 + (eyeHeight - elevation) * scale, scale };
+                }
+                function point(x, station) {
+                    const projected = project(x, station);
+                    return `${projected.x.toFixed(1)},${projected.y.toFixed(1)}`;
+                }
+
+                tarmac.setAttribute('points', [
+                    point(-runwayHalfWidth, runwayLength), point(runwayHalfWidth, runwayLength),
+                    point(runwayHalfWidth, 0), point(-runwayHalfWidth, 0),
+                ].join(' '));
+                const markings = [];
+                for (let station = 190; station + 120 < runwayLength; station += 200) {
+                    markings.push(`M${point(0, station)} L${point(0, station + 120)}`);
+                }
+                centerline.setAttribute('d', markings.join(' '));
+
+                for (const { lamp, x, station, radius, elevation, aimingAngle } of lights) {
+                    const projected = project(x, station, elevation);
+                    lamp.setAttribute('cx', projected.x.toFixed(1));
+                    lamp.setAttribute('cy', projected.y.toFixed(1));
+                    lamp.setAttribute('r', Math.max(.8, radius * projected.scale).toFixed(1));
+                    if (aimingAngle !== null) {
+                        const viewingAngle = Math.atan2(eyeHeight - elevation, Math.hypot(distance + station, x)) * 180 / Math.PI;
+                        lamp.dataset.white = String(viewingAngle >= aimingAngle);
+                    }
+                }
+            }
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            if (reducedMotion.matches) {
+                render(1);
+                return;
+            }
+            const started = performance.now();
+            function advance(now) {
+                const progress = reducedMotion.matches ? 1 : Math.min((now - started) / duration, 1);
+                render(progress);
+                if (progress < 1) requestAnimationFrame(advance);
+            }
+            render(0);
+            requestAnimationFrame(advance);
+        })();
     </script>
 </body>
 </html>

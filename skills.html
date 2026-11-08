@@ -4,91 +4,323 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Skills | Michael Hess Portfolio</title>
+    <meta name="description" content="Michael Hess's web development, CAD, business systems, and technical operations skills." />
     <link rel="stylesheet" href="style.css" />
     <style>
-        body {
-            background: url('images/Lightning background (1)-optimized.webp') no-repeat center center fixed;
-            background-size: cover;
+        :root {
+            color-scheme: dark;
+            --cad-base: #0b1315;
+            --cad-panel: #111e20;
+            --cad-ink: #f1faf5;
+            --cad-muted: #aac4bc;
+            --cad-line: #30504a;
+            --cad-mint: #9ceac8;
         }
-        .blur-bg {
+
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--cad-base);
+            color: var(--cad-ink);
+            font-family: system-ui, sans-serif;
+        }
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--cad-mint);
+            outline-offset: 4px;
+        }
+        .drafting-grid {
             position: fixed;
             inset: 0;
-            z-index: 0;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            background: rgba(12,16,24,0.45);
+            pointer-events: none;
+            background:
+                linear-gradient(#9ceac80a 1px, transparent 1px) center top / 32px 32px,
+                linear-gradient(90deg, #9ceac80a 1px, transparent 1px) center top / 32px 32px,
+                radial-gradient(ellipse at 73% 26%, #1e3933 0%, #111e21 34%, transparent 67%);
         }
-        main {
+        .menu-container { top: 2rem; right: clamp(1.5rem, 4vw, 3.25rem); }
+        .menu-btn {
+            padding: .65rem 1rem;
+            background: #102021;
+            border: 1px solid var(--cad-line);
+            border-radius: 999px;
+            font-size: .9rem;
+            transition: border-color .2s;
+        }
+        .menu-btn:hover { background: #102021; border-color: var(--cad-mint); opacity: 1; }
+        .dropdown-menu {
+            min-width: 180px;
+            background: var(--cad-panel);
+            border: 1px solid var(--cad-line);
+            border-radius: 18px;
+            box-shadow: 0 10px 35px #0006;
+        }
+        .dropdown-menu a { padding: .9em 1.3em; color: var(--cad-ink); }
+        .dropdown-menu a:hover, .dropdown-menu a:focus-visible {
+            background: #1c3430;
+            color: var(--cad-mint);
+        }
+
+        .workbench {
             position: relative;
             z-index: 1;
+            width: min(calc(100% - 2rem), 72rem);
+            padding: clamp(6rem, 12vh, 8rem) 0 2rem;
         }
-    </style>
-    <style>
-        .skills-bubble-container {
+        .cad-opening {
+            display: grid;
+            grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+            align-items: center;
+            gap: clamp(1.6rem, 5vw, 5rem);
+            margin-bottom: 3.25rem;
+        }
+        .cad-eyebrow, .sheet-caption, .tool-number, .tool-count {
+            color: var(--cad-mint);
+            font: 600 .73rem ui-monospace, monospace;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+        }
+        .cad-eyebrow { margin: 0; }
+        .cad-heading h1 {
+            margin: .55rem 0 1rem;
+            font-size: clamp(4rem, 9vw, 8rem);
+            line-height: .94;
+            letter-spacing: -.07em;
+            text-shadow: 0 5px 45px #215647;
+        }
+        .cad-intro {
+            max-width: 26rem;
+            margin: 0;
+            color: var(--cad-muted);
+            font-size: 1.05rem;
+            line-height: 1.65;
+        }
+        .cad-sheet {
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(145deg, #142826, #101d20);
+            border: 1px solid #3d6258;
+            border-radius: 16px;
+            box-shadow: 0 16px 46px #050e1266;
+        }
+        .sheet-caption {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
-            gap: 2.5em;
-            margin-top: 5em;
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: .55rem 1rem;
+            padding: .9rem 1rem;
+            border-bottom: 1px solid var(--cad-line);
         }
-        .skills-bubble {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: rgba(20,24,34,0.82);
-            box-shadow: 0 2px 18px rgba(0,0,0,0.22);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.18s cubic-bezier(.4,1.4,.6,1.0);
-            cursor: pointer;
-            overflow: hidden;
+        .sheet-caption span:last-child { color: var(--cad-muted); font-size: .66rem; }
+        .station-sketch { display: block; width: 100%; height: auto; overflow: hidden; isolation: isolate; }
+        .construction-lines {
+            fill: none;
+            stroke: #88d6bb;
+            stroke-width: .85;
+            stroke-dasharray: 4 7;
+            opacity: .32;
+            animation: show-guides .65s ease-out both;
         }
-        .skills-bubble:hover {
-            transform: scale(1.13);
-            background: rgba(34,48,68,0.92);
+        .part-outline {
+            fill: none;
+            stroke: #a7efcf;
+            stroke-width: 1.35;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 3px #83eab973);
         }
-        .skills-bubble-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            box-shadow: 0 0 0 2px #aad8ff;
-            z-index: 1;
-            transition: opacity 0.18s;
+        .part-outline [pathLength] {
+            stroke-dasharray: 100 100;
+            stroke-dashoffset: 100;
+            animation: draw-part 1.7s .28s ease-out forwards;
         }
-        .skills-bubble-overlay {
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .part-outline .detail-line { stroke: #7fcbb1; stroke-width: .9; }
+        .part-outline .sketch-face { fill: #162b28; }
+        .part-outline .sketch-top { fill: #203c35; }
+        .part-outline .sketch-opening { fill: #0f211f; }
+        .part-outline .cup-wall { fill: url(#cup-shade); }
+        .measurements {
+            color: #87d9be;
+            animation: show-measurements .65s 1.48s ease-out both;
+        }
+        .measurements path { fill: none; stroke: currentColor; stroke-width: .85; }
+        .measurements text {
+            fill: #a5dbcb;
+            font: 600 10px ui-monospace, monospace;
+            letter-spacing: 1px;
+        }
+        @keyframes show-guides { from { opacity: 0; } to { opacity: .32; } }
+        @keyframes draw-part { to { stroke-dashoffset: 0; } }
+        @keyframes show-measurements { from { opacity: 0; } to { opacity: 1; } }
+
+        .inspection-light {
             opacity: 0;
-            background: rgba(34,48,68,0.82);
-            color: #aad8ff;
-            z-index: 2;
-            transition: opacity 0.18s;
-            padding: 1em;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            animation: inspect-part 1.5s 2.2s ease-in-out both;
+        }
+        @keyframes inspect-part {
+            0% { transform: translateX(-92px); opacity: 0; }
+            12%, 86% { opacity: 1; }
+            100% { transform: translateX(570px); opacity: 0; }
+        }
+
+        .tools-heading {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: .65rem;
+            margin-bottom: 1.1rem;
+            padding-bottom: .8rem;
+            border-bottom: 1px solid var(--cad-line);
+        }
+        .tools-heading h2 {
+            margin: 0;
+            font-size: clamp(1.75rem, 3.6vw, 2.65rem);
+            letter-spacing: -.04em;
+        }
+        .tool-count { margin: 0; }
+        .skill-groups {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+            gap: 1rem;
+        }
+        .skill-group {
+            min-width: 0;
+            padding: 1.1rem 1.15rem 1.2rem;
+            background: linear-gradient(145deg, #172828, #111e20);
+            border: 1px solid var(--cad-line);
+            border-radius: 16px;
+        }
+        .skill-group h3 {
+            display: flex;
+            align-items: baseline;
+            gap: .65rem;
+            margin: 0 0 .95rem;
+            font-size: 1.1rem;
+        }
+        .skill-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.25rem), 1fr));
+            gap: .5rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .6rem;
+            min-width: 0;
+            padding: .7rem .25rem;
+            background: #0d1b1d;
+            border: 1px solid #2a443f;
+            border-radius: 11px;
             text-align: center;
+            font-size: .85rem;
+            line-height: 1.25;
+            overflow-wrap: anywhere;
+            transition: border-color .2s;
         }
-        .skills-bubble:hover .skills-bubble-overlay {
-            opacity: 1;
-        }
-        .skills-bubble-header {
-            font-size: 1.08em;
-            font-weight: bold;
-            text-align: center;
-        }
-        .skills-bubble {
+        .skill-item:hover { border-color: var(--cad-mint); }
+        .skill-mark {
             position: relative;
+            display: grid;
+            place-items: center;
+            width: min(100%, 4.6rem);
+            aspect-ratio: 1;
+            color: var(--cad-mint);
+            border: 1px solid #3a5d54;
+            border-radius: 8px;
+            background:
+                linear-gradient(#9ceac812 1px, transparent 1px) center / 12px 12px,
+                linear-gradient(90deg, #9ceac812 1px, transparent 1px) center / 12px 12px,
+                #182f2d;
+        }
+        .skill-mark::before, .skill-mark::after {
+            content: "";
+            position: absolute;
+            width: .45rem;
+            height: .45rem;
+            pointer-events: none;
+        }
+        .skill-mark::before {
+            top: .27rem;
+            left: .27rem;
+            border-top: 1px solid #8fdbbd;
+            border-left: 1px solid #8fdbbd;
+        }
+        .skill-mark::after {
+            right: .27rem;
+            bottom: .27rem;
+            border-right: 1px solid #8fdbbd;
+            border-bottom: 1px solid #8fdbbd;
+        }
+        .skill-mark img, .skill-mark svg {
+            display: block;
+            width: 3.55rem;
+            height: 3.55rem;
+            max-width: 82%;
+            max-height: 82%;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+        .skill-mark .round-mark { clip-path: circle(44%); }
+        .skill-mark svg {
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.35;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .skill-mark .glyph-fill { fill: #182f2d; }
+        .skill-mark .glyph-node { fill: currentColor; }
+        .skill-name { font-weight: 650; }
+
+        .site-footer {
+            background: #112021;
+            color: var(--cad-muted);
+            border-top-color: var(--cad-line);
+        }
+        .site-footer::before {
+            background:
+                linear-gradient(90deg, transparent, #63b79a, transparent) top center / min(100%, 1100px) 1px no-repeat,
+                radial-gradient(ellipse at 15% 0%, #223e36, transparent 65%);
+        }
+        .site-footer .footer-links a {
+            background: var(--cad-panel);
+            color: var(--cad-ink);
+            border-color: var(--cad-line);
+        }
+        .site-footer .footer-links a:hover, .site-footer .footer-links a:focus-visible {
+            color: var(--cad-mint);
+            border-color: var(--cad-mint);
+        }
+        .site-footer .footer-links a:hover {
+            box-shadow: 0 10px 26px #0005, 0 0 0 2px #9ceac826;
+        }
+        .site-footer .footer-links a:focus-visible { outline-color: var(--cad-mint); }
+        .site-footer .footer-links a::after {
+            background: var(--cad-panel);
+            color: var(--cad-ink);
+            border-color: var(--cad-line);
+        }
+
+        @media (max-width: 740px) {
+            .cad-opening { grid-template-columns: 1fr; gap: 1.6rem; }
+            .cad-heading h1 { font-size: clamp(3.75rem, 14vw, 6rem); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .construction-lines, .part-outline [pathLength], .measurements, .inspection-light { animation: none; }
+            .part-outline [pathLength] { stroke-dashoffset: 0; }
+            .skill-item, .menu-btn { transition: none; }
         }
     </style>
 </head>
 <body>
-    <div class="blur-bg"></div>
+    <div class="drafting-grid" aria-hidden="true"></div>
     <div class="menu-container">
         <button class="menu-btn" onclick="toggleMenu()">Menu &#9776;</button>
         <div class="dropdown-menu" id="dropdownMenu">
@@ -100,71 +332,225 @@
             <a href="contact.html">Contact</a>
         </div>
     </div>
-    <main style="position:relative;z-index:1;">
-        <h1 style="color:#fff;text-align:center;margin-top:5em;">Skills</h1>
-        <div class="skills-bubble-container">
-            <div class="skills-bubble">
-                <img src="images/Inventor Pro LOGO.png" alt="Inventor" class="skills-bubble-img" loading="lazy" decoding="async" />
-                <div class="skills-bubble-overlay"><span class="skills-bubble-header">Autodesk Inventor</span></div>
+    <main class="workbench">
+        <header class="cad-opening">
+            <div class="cad-heading">
+                <p class="cad-eyebrow">Michael Hess · CAD workbench</p>
+                <h1>Skills</h1>
+                <p class="cad-intro">Tools I use in technical operations, software coursework and web projects, and CAD and 3D printing.</p>
             </div>
-            <div class="skills-bubble">
-                <img src="images/HTML5 LOGO.png" alt="HTML" class="skills-bubble-img" loading="lazy" decoding="async" />
-                <div class="skills-bubble-overlay"><span class="skills-bubble-header">HTML</span></div>
+            <figure class="cad-sheet">
+                <figcaption class="sheet-caption">
+                    <span>Shaving station · Fusion 360</span>
+                    <span>Reference sketch</span>
+                </figcaption>
+                <svg class="station-sketch" viewBox="0 0 570 350" role="img" aria-labelledby="station-title station-description">
+                    <title id="station-title">Shaving station reference sketch</title>
+                    <desc id="station-description">A drawing traced from the Fusion 360 view, showing the forked razor cradle, support bracket, shaver cup, and grooved accessory tray.</desc>
+                    <defs>
+                        <pattern id="sheet-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                            <path d="M20 0H0V20" fill="none" stroke="#9ceac8" stroke-opacity=".10" stroke-width=".7" />
+                        </pattern>
+                        <marker id="dimension-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                            <path d="M1 1L7 4L1 7" fill="none" stroke="#87d9be" stroke-width="1" />
+                        </marker>
+                        <linearGradient id="cup-shade">
+                            <stop stop-color="#24463e" />
+                            <stop offset="1" stop-color="#132824" />
+                        </linearGradient>
+                        <linearGradient id="inspection-beam" x2="100%" y2="0%">
+                            <stop stop-color="#76eaba" stop-opacity="0" />
+                            <stop offset=".37" stop-color="#76eaba" stop-opacity=".06" />
+                            <stop offset=".60" stop-color="#aaffd9" stop-opacity=".18" />
+                            <stop offset=".68" stop-color="#d5fff1" stop-opacity=".36" />
+                            <stop offset=".73" stop-color="#aaffd9" stop-opacity=".13" />
+                            <stop offset="1" stop-color="#76eaba" stop-opacity="0" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="570" height="350" fill="url(#sheet-grid)" />
+                    <g class="construction-lines">
+                        <path d="M150 28H385V299H150ZM324 43V306M144 141H397M141 299H394" />
+                        <ellipse cx="324" cy="140" rx="68" ry="36" />
+                    </g>
+                    <g class="part-outline" transform="translate(150 -28) scale(1.3)">
+                        <!-- Left holder, raised wall, and the base beneath the cup. -->
+                        <path class="sketch-face" pathLength="100" d="M13.3 164Q14 158 22.8 155.6L39.5 158.2L43 164.8L28.5 174.5V187.2Q20 187.1 14 181.8Z" />
+                        <path class="detail-line" pathLength="100" d="M13.5 167Q18.5 173 26.5 173.8M16.5 170.4V182.5M20.5 172.2V184.7M24.2 173.3V185.8" />
+                        <path class="sketch-face" pathLength="100" d="M23 153.5C23 149 35.5 149 35.5 153.5V161Q31 164.5 23 161Z" />
+                        <ellipse class="sketch-opening" pathLength="100" cx="29.3" cy="153.4" rx="6.2" ry="3" />
+                        <path class="detail-line" pathLength="100" d="M24 157Q29.3 160 34.6 157M24 159.5Q29.3 162.5 34.6 159.5" />
+                        <path class="sketch-face" pathLength="100" d="M27.1 170.3L75.2 141.5L91.5 154.6L93 194.6L110 203L143 225.5V236.8L116.3 250Q112.8 251.6 109.6 248.7L27.9 205.8Z" />
+                        <path class="sketch-top" pathLength="100" d="M27.1 170.3L75.2 141.5L86.7 151.9L88.6 169.4Q80.3 166.5 70.1 169.6L45.4 180.4Z" />
+                        <path class="sketch-face" pathLength="100" d="M45.4 180.4L70.1 169.6Q80.3 166.5 88.6 169.4L90.5 194.3Q72.4 194.9 45.4 206.2Z" />
+                        <path class="detail-line" pathLength="100" d="M29 174.3L45.4 183.1L72 172.7Q80 169.5 88.6 172.1M45.4 206.2L27.9 205.8" />
+
+                        <!-- The mounting bracket connects the fork support to the cup. -->
+                        <path class="sketch-top" pathLength="100" d="M75.6 109.5L104.6 98L143 104.8L151 113.3L103 150.5L88.4 151.8L76.1 137.5Z" />
+                        <path class="sketch-face" pathLength="100" d="M75.6 112.3L88.4 132.9L93.2 171.1L85.6 168.1L76.1 144.1Z" />
+                        <path class="sketch-face" pathLength="100" d="M76.7 52.3L84.3 56.6L104.8 68.8V100.1L84.5 114.4L76.9 110.1Z" />
+                        <path class="detail-line" pathLength="100" d="M84.3 56.6L84.5 114.4M79.2 108.8L84.5 111.8" />
+                        <path class="sketch-top" pathLength="100" d="M73.4 47.9L77.9 44.1L124.8 43.7Q127.8 43.7 130.6 45.5L169.4 68.6Q171.9 70.6 169.5 72.9L166.5 74.3L129.7 53.6Q125.8 51.4 121 52.5Q113.2 53.7 109.5 61.8L144.9 83.7Q147.4 86.2 144.1 88.8L141.5 89.2L74.7 52.8Q71.8 50.8 73.4 47.9Z" />
+                        <path class="detail-line" pathLength="100" d="M74 49.3L142.6 87.2M110.7 59.7Q115.1 53.7 122.6 52.1M129.7 51.8L167.6 72.1" />
+
+                        <!-- The cup rim and side conceal the bracket edges behind them. -->
+                        <path class="cup-wall" pathLength="100" d="M87.8 129.7L89.4 195.3C89.8 209.4 109.5 220.5 133.4 220.5C157.8 220.5 178.4 209.3 178.9 195.2L179.2 129.7Z" />
+                        <ellipse class="sketch-top" pathLength="100" cx="133.5" cy="129.7" rx="45.7" ry="25.8" />
+                        <ellipse class="sketch-opening" pathLength="100" cx="133.5" cy="129.7" rx="44.1" ry="24.1" />
+                        <path class="detail-line" pathLength="100" d="M90.8 143.2L91.5 193.1M176.6 142.1L176.5 195.1" />
+
+                        <!-- Front accessory tray and its parallel molded grooves. -->
+                        <path class="sketch-top" pathLength="100" d="M45.4 206.2Q71 194.7 89.9 193.9L100.2 203.4Q104.5 201 111.1 203.1Q121.4 206.1 127.7 211.1L141.9 224.8Q145.1 227.4 142.6 231.1L116.1 245.7Q113.2 247 109.3 244.4Z" />
+                        <path class="detail-line" pathLength="100" d="M45.4 206.2L109.6 248.7Q113.4 251.1 116.3 250L142.7 236.7V231.1M63.4 217L87.9 202.4M67.2 219.3L91.2 204.8M71.2 221.8L94.1 206.9M75.4 224.4L97.6 209M79.5 226.8L100.4 211.2" />
+                        <path pathLength="100" d="M89.7 216.4Q97.8 214.1 102 205.1L136.1 225.6Q138.8 227.9 136.2 230.7L132.9 232.7M88.7 220.3Q96.4 218.2 100.1 212.2L129.6 231.4Q132.5 233.4 129.5 236.5L126.4 238.5M86.7 224.2Q91.8 222.9 96.4 219L117 233.3Q120.2 235.9 117.2 239.1L113.9 241.3" />
+                        <ellipse class="sketch-opening" pathLength="100" cx="114.8" cy="239.1" rx="2.5" ry="1.8" />
+                        <ellipse class="sketch-opening" pathLength="100" cx="129.5" cy="234.5" rx="2.45" ry="1.75" />
+                        <ellipse class="sketch-opening" pathLength="100" cx="136.4" cy="227.5" rx="2.1" ry="1.65" />
+                    </g>
+                    <g class="measurements">
+                        <path d="M150 28H123M150 298H123M167 298V325M383 298V325" />
+                        <path d="M128 30V296" marker-start="url(#dimension-tip)" marker-end="url(#dimension-tip)" />
+                        <path d="M169 319H381" marker-start="url(#dimension-tip)" marker-end="url(#dimension-tip)" />
+                        <text x="109" y="164">H</text>
+                        <text x="271" y="338">W</text>
+                        <path d="M370 62H396L407 55H420M383 142H406L418 136H432M332 265H381L396 252H414" />
+                        <text x="425" y="58">RAZOR CRADLE</text>
+                        <text x="437" y="139">SHAVER CUP</text>
+                        <text x="419" y="255">ACCESSORY TRAY</text>
+                    </g>
+                    <rect class="inspection-light" width="92" height="350" fill="url(#inspection-beam)" aria-hidden="true" />
+                </svg>
+            </figure>
+        </header>
+        <section class="tool-library" aria-labelledby="tools-title">
+            <div class="tools-heading">
+                <h2 id="tools-title">Tools &amp; technologies</h2>
+                <p class="tool-count">23 skills</p>
             </div>
-            <div class="skills-bubble">
-                <img src="images/Bootstrap LOGO.png" alt="Bootstrap" class="skills-bubble-img" loading="lazy" decoding="async" />
-                <div class="skills-bubble-overlay"><span class="skills-bubble-header">Bootstrap</span></div>
+            <div class="skill-groups">
+                <article class="skill-group">
+                    <h3><span class="tool-number" aria-hidden="true">01</span>Web development</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><img src="images/HTML logo better.webp" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="skill-name">HTML</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><img class="round-mark" src="images/css logo.png" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="skill-name">CSS</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><img class="round-mark" src="images/js-javascript-round-logo-icon-png-7017516947717339mnyf7eumy.png" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="skill-name">JavaScript</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><img src="images/bootstrap-logo.svg" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="skill-name">Bootstrap</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect x="5" y="12" width="37" height="26" rx="2"/><path d="M5 34h36M16 46h15M23 38v8M13 20h22M13 25h13"/><rect class="glyph-fill" x="38" y="23" width="13" height="25" rx="2"/><path d="M42 43h5"/></svg></span>
+                            <span class="skill-name">Responsive Design</span>
+                        </li>
+                    </ul>
+                </article>
+                <article class="skill-group">
+                    <h3><span class="tool-number" aria-hidden="true">02</span>CAD &amp; design</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><img src="images/Fusion360_Logo.svg.png" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="skill-name">Fusion 360</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><img src="images/Inventor Logo.png" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="skill-name">Autodesk Inventor</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><img src="images/photoshop logo.png" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="skill-name">Photoshop</span>
+                        </li>
+                    </ul>
+                </article>
+                <article class="skill-group">
+                    <h3><span class="tool-number" aria-hidden="true">03</span>Programming &amp; APIs</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><img src="images/C_Logo.png" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="skill-name">C</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><img src="images/ISO_C++_Logo.svg.png" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="skill-name">C++</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><path d="M16 12H8v32h8m24-32h8v32h-8M17 23h21m-5-5 5 5-5 5m6 6H18m5-5-5 5 5 5"/></svg></span>
+                            <span class="skill-name">REST APIs</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect x="4" y="13" width="17" height="30" rx="3"/><rect x="35" y="13" width="17" height="30" rx="3"/><path d="M21 28h14M25 24v8m6-8v8M9 21h7m-7 14h7m24-14h7m-7 14h7"/></svg></span>
+                            <span class="skill-name">API Integration</span>
+                        </li>
+                    </ul>
+                </article>
+                <article class="skill-group">
+                    <h3><span class="tool-number" aria-hidden="true">04</span>Developer tools</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><path d="M25 5a4 4 0 0 1 6 0l20 20a4 4 0 0 1 0 6L31 51a4 4 0 0 1-6 0L5 31a4 4 0 0 1 0-6Z"/><path d="M19 14l18 18m-13-13v19"/><circle class="glyph-node" cx="24" cy="19" r="3.4"/><circle class="glyph-node" cx="24" cy="38" r="3.4"/><circle class="glyph-node" cx="37" cy="32" r="3.4"/></svg></span>
+                            <span class="skill-name">Git</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><img src="images/github-mark-white.png" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="skill-name">GitHub</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><img src="images/Blog-Image-Google-Lighthouse-1.webp" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="skill-name">Google Lighthouse</span>
+                        </li>
+                    </ul>
+                </article>
+                <article class="skill-group">
+                    <h3><span class="tool-number" aria-hidden="true">05</span>Technical operations</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect x="6" y="10" width="44" height="30" rx="3"/><path d="M6 32h44m-22 8v7m-11 0h22"/></svg></span>
+                            <span class="skill-name">Windows endpoint support</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><circle cx="22" cy="20" r="7"/><path d="M8 43v-4a14 14 0 0 1 28 0v4M39 25v14m-7-7h14"/></svg></span>
+                            <span class="skill-name">Application provisioning</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect x="8" y="19" width="40" height="22" rx="4"/><path d="M16 19V9h24v10m-24 14h24v14H16zm23-8h3"/></svg></span>
+                            <span class="skill-name">Hardware and printer support</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect x="12" y="8" width="32" height="40" rx="4"/><path d="M18 18h20m-20 10h20m-20 10h20"/></svg></span>
+                            <span class="skill-name">IT asset inventory</span>
+                        </li>
+                    </ul>
+                </article>
+                <article class="skill-group">
+                    <h3><span class="tool-number" aria-hidden="true">06</span>Business operations</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><path d="M8 9v39h40M18 39V29m10 10V23m10 16V15"/></svg></span>
+                            <span class="skill-name">Excel spend analysis</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><path d="M7 14h7l6 21h24l5-15H16"/><circle cx="22" cy="43" r="3"/><circle cx="43" cy="43" r="3"/></svg></span>
+                            <span class="skill-name">Purchasing and vendor coordination</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect x="9" y="13" width="38" height="34" rx="4"/><path d="M9 24h38M19 9v9m18-9v9m-17 17 5 5 11-11"/></svg></span>
+                            <span class="skill-name">Capital project coordination</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect x="11" y="8" width="34" height="40" rx="3"/><path d="M19 19h18m-18 9h18m-18 9h13"/></svg></span>
+                            <span class="skill-name">Process documentation</span>
+                        </li>
+                    </ul>
+                </article>
             </div>
-            <div class="skills-bubble">
-                <img src="images/Fusion 360 LOGO.png" alt="Fusion 360" class="skills-bubble-img" loading="lazy" decoding="async" />
-                <div class="skills-bubble-overlay"><span class="skills-bubble-header">Fusion 360</span></div>
-            </div>
-            <div class="skills-bubble">
-                <img src="images/Google Lighthouse LOGO.png" alt="Lighthouse" class="skills-bubble-img" loading="lazy" decoding="async" />
-                <div class="skills-bubble-overlay"><span class="skills-bubble-header">Google Lighthouse</span></div>
-            </div>
-            <div class="skills-bubble">
-                <img src="images/CSS3 LOGO.png" alt="CSS" class="skills-bubble-img" loading="lazy" decoding="async" />
-                <div class="skills-bubble-overlay"><span class="skills-bubble-header">CSS</span></div>
-            </div>
-            <div class="skills-bubble">
-                <img src="images/JavaScript LOGO.png" alt="JavaScript" class="skills-bubble-img" loading="lazy" decoding="async" />
-                <div class="skills-bubble-overlay"><span class="skills-bubble-header">JavaScript</span></div>
-            </div>
-            <div class="skills-bubble">
-                <img src="images/C++ LOGO.png" alt="C++" class="skills-bubble-img" loading="lazy" decoding="async" />
-                <div class="skills-bubble-overlay"><span class="skills-bubble-header">C++</span></div>
-            </div>
-            <div class="skills-bubble">
-                <img src="images/C LOGO.png" alt="C" class="skills-bubble-img" loading="lazy" decoding="async" />
-                <div class="skills-bubble-overlay"><span class="skills-bubble-header">C</span></div>
-            </div>
-            <div class="skills-bubble">
-                <img src="images/Photoshop LOGO.png" alt="Photoshop" class="skills-bubble-img" loading="lazy" decoding="async" />
-                <div class="skills-bubble-overlay"><span class="skills-bubble-header">Photoshop</span></div>
-            </div>
-            <!-- New row: GitHub, Rest APIs, Responsive Design, Git, Linux -->
-            <div class="skills-bubble">
-                <img src="images/Github LOGO.png" alt="GitHub" class="skills-bubble-img" loading="lazy" decoding="async" />
-                <div class="skills-bubble-overlay"><span class="skills-bubble-header">GitHub</span></div>
-            </div>
-            <div class="skills-bubble">
-                <img src="images/Rest API Image LOGO.png" alt="REST APIs" class="skills-bubble-img" loading="lazy" decoding="async" />
-                <div class="skills-bubble-overlay"><span class="skills-bubble-header">REST APIs</span></div>
-            </div>
-            <div class="skills-bubble">
-                <img src="images/Responsive design LOGO.png" alt="Responsive Design" class="skills-bubble-img" loading="lazy" decoding="async" />
-                <div class="skills-bubble-overlay"><span class="skills-bubble-header">Responsive Design</span></div>
-            </div>
-            <div class="skills-bubble">
-                <img src="images/GIT LOGO.png" alt="Git" class="skills-bubble-img" loading="lazy" decoding="async" />
-                <div class="skills-bubble-overlay"><span class="skills-bubble-header">Git</span></div>
-            </div>
-            <div class="skills-bubble">
-                <img src="images/API Integration LOGO.png" alt="API Integration" class="skills-bubble-img" loading="lazy" decoding="async" />
-                <div class="skills-bubble-overlay"><span class="skills-bubble-header">API Integration</span></div>
-            </div>
-        </div>
+        </section>
     </main>
     <footer class="site-footer">
         <div class="footer-inner">
