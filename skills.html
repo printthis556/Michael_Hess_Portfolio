@@ -193,7 +193,7 @@
             border: 1px solid var(--cad-line);
             border-radius: 16px;
         }
-        .skill-group h3 {
+        .skill-group h4 {
             display: flex;
             align-items: baseline;
             gap: .65rem;
@@ -317,6 +317,9 @@
             .part-outline [pathLength] { stroke-dashoffset: 0; }
             .skill-item, .menu-btn { transition: none; }
         }
+            .skill-group-workflow { grid-column: 1 / -1; }
+        .skill-group-workflow .skill-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+        .skill-category-heading { grid-column: 1 / -1; margin: .65rem 0 0; font-size: clamp(1.1rem,2.3vw,1.45rem); }
     </style>
 </head>
 <body>
@@ -337,7 +340,7 @@
             <div class="cad-heading">
                 <p class="cad-eyebrow">Michael Hess · CAD workbench</p>
                 <h1>Skills</h1>
-                <p class="cad-intro">Tools I use in technical operations, software coursework and web projects, and CAD and 3D printing.</p>
+                <p class="cad-intro">Skills demonstrated in technical operations, human-led AI workflow validation, software projects and coursework, and CAD and 3D printing. Project and coursework skills are distinct from professional production engineering experience.</p>
             </div>
             <figure class="cad-sheet">
                 <figcaption class="sheet-caption">
@@ -424,11 +427,66 @@
         <section class="tool-library" aria-labelledby="tools-title">
             <div class="tools-heading">
                 <h2 id="tools-title">Tools &amp; technologies</h2>
-                <p class="tool-count">23 skills</p>
+                <p class="tool-count">29 skills</p>
             </div>
             <div class="skill-groups">
+                <h3 class="skill-category-heading">Operational &amp; workplace skills</h3>
+                <article class="skill-group skill-group-workflow">
+                    <h4><span class="tool-number" aria-hidden="true">01</span>Workflow quality &amp; testing</h4>
+                    <ul class="skill-list">
+                        <li class="skill-item"><span class="skill-mark" aria-hidden="true">✓</span><span class="skill-name">AI workflow design</span></li>
+                        <li class="skill-item"><span class="skill-mark" aria-hidden="true">✓</span><span class="skill-name">Business rules</span></li>
+                        <li class="skill-item"><span class="skill-mark" aria-hidden="true">✓</span><span class="skill-name">Functional testing</span></li>
+                        <li class="skill-item"><span class="skill-mark" aria-hidden="true">✓</span><span class="skill-name">Duplicates &amp; exceptions</span></li>
+                        <li class="skill-item"><span class="skill-mark" aria-hidden="true">✓</span><span class="skill-name">Cross-system checks</span></li>
+                        <li class="skill-item"><span class="skill-mark" aria-hidden="true">✓</span><span class="skill-name">Human review</span></li>
+                    </ul>
+                </article>
                 <article class="skill-group">
-                    <h3><span class="tool-number" aria-hidden="true">01</span>Web development</h3>
+                    <h4><span class="tool-number" aria-hidden="true">02</span>Technical operations</h4>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect x="6" y="10" width="44" height="30" rx="3"/><path d="M6 32h44m-22 8v7m-11 0h22"/></svg></span>
+                            <span class="skill-name">Windows endpoint support</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><circle cx="22" cy="20" r="7"/><path d="M8 43v-4a14 14 0 0 1 28 0v4M39 25v14m-7-7h14"/></svg></span>
+                            <span class="skill-name">Application provisioning</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect x="8" y="19" width="40" height="22" rx="4"/><path d="M16 19V9h24v10m-24 14h24v14H16zm23-8h3"/></svg></span>
+                            <span class="skill-name">Hardware and printer support</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect x="12" y="8" width="32" height="40" rx="4"/><path d="M18 18h20m-20 10h20m-20 10h20"/></svg></span>
+                            <span class="skill-name">IT asset inventory</span>
+                        </li>
+                    </ul>
+                </article>
+                <article class="skill-group">
+                    <h4><span class="tool-number" aria-hidden="true">03</span>Business operations</h4>
+                    <ul class="skill-list">
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><path d="M8 9v39h40M18 39V29m10 10V23m10 16V15"/></svg></span>
+                            <span class="skill-name">Excel spend analysis</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><path d="M7 14h7l6 21h24l5-15H16"/><circle cx="22" cy="43" r="3"/><circle cx="43" cy="43" r="3"/></svg></span>
+                            <span class="skill-name">Purchasing and vendor coordination</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect x="9" y="13" width="38" height="34" rx="4"/><path d="M9 24h38M19 9v9m18-9v9m-17 17 5 5 11-11"/></svg></span>
+                            <span class="skill-name">Capital project coordination</span>
+                        </li>
+                        <li class="skill-item">
+                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect x="11" y="8" width="34" height="40" rx="3"/><path d="M19 19h18m-18 9h18m-18 9h13"/></svg></span>
+                            <span class="skill-name">Process documentation</span>
+                        </li>
+                    </ul>
+                </article>
+                <h3 class="skill-category-heading">Project &amp; coursework technical skills</h3>
+                <article class="skill-group">
+                    <h4><span class="tool-number" aria-hidden="true">04</span>Web development</h4>
                     <ul class="skill-list">
                         <li class="skill-item">
                             <span class="skill-mark" aria-hidden="true"><img src="images/HTML logo better.webp" alt="" loading="lazy" decoding="async" /></span>
@@ -453,7 +511,7 @@
                     </ul>
                 </article>
                 <article class="skill-group">
-                    <h3><span class="tool-number" aria-hidden="true">02</span>CAD &amp; design</h3>
+                    <h4><span class="tool-number" aria-hidden="true">05</span>CAD &amp; design</h4>
                     <ul class="skill-list">
                         <li class="skill-item">
                             <span class="skill-mark" aria-hidden="true"><img src="images/Fusion360_Logo.svg.png" alt="" loading="lazy" decoding="async" /></span>
@@ -470,7 +528,7 @@
                     </ul>
                 </article>
                 <article class="skill-group">
-                    <h3><span class="tool-number" aria-hidden="true">03</span>Programming &amp; APIs</h3>
+                    <h4><span class="tool-number" aria-hidden="true">06</span>Programming &amp; APIs</h4>
                     <ul class="skill-list">
                         <li class="skill-item">
                             <span class="skill-mark" aria-hidden="true"><img src="images/C_Logo.png" alt="" loading="lazy" decoding="async" /></span>
@@ -491,7 +549,7 @@
                     </ul>
                 </article>
                 <article class="skill-group">
-                    <h3><span class="tool-number" aria-hidden="true">04</span>Developer tools</h3>
+                    <h4><span class="tool-number" aria-hidden="true">07</span>Developer tools</h4>
                     <ul class="skill-list">
                         <li class="skill-item">
                             <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><path d="M25 5a4 4 0 0 1 6 0l20 20a4 4 0 0 1 0 6L31 51a4 4 0 0 1-6 0L5 31a4 4 0 0 1 0-6Z"/><path d="M19 14l18 18m-13-13v19"/><circle class="glyph-node" cx="24" cy="19" r="3.4"/><circle class="glyph-node" cx="24" cy="38" r="3.4"/><circle class="glyph-node" cx="37" cy="32" r="3.4"/></svg></span>
@@ -504,48 +562,6 @@
                         <li class="skill-item">
                             <span class="skill-mark" aria-hidden="true"><img src="images/Blog-Image-Google-Lighthouse-1.webp" alt="" loading="lazy" decoding="async" /></span>
                             <span class="skill-name">Google Lighthouse</span>
-                        </li>
-                    </ul>
-                </article>
-                <article class="skill-group">
-                    <h3><span class="tool-number" aria-hidden="true">05</span>Technical operations</h3>
-                    <ul class="skill-list">
-                        <li class="skill-item">
-                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect x="6" y="10" width="44" height="30" rx="3"/><path d="M6 32h44m-22 8v7m-11 0h22"/></svg></span>
-                            <span class="skill-name">Windows endpoint support</span>
-                        </li>
-                        <li class="skill-item">
-                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><circle cx="22" cy="20" r="7"/><path d="M8 43v-4a14 14 0 0 1 28 0v4M39 25v14m-7-7h14"/></svg></span>
-                            <span class="skill-name">Application provisioning</span>
-                        </li>
-                        <li class="skill-item">
-                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect x="8" y="19" width="40" height="22" rx="4"/><path d="M16 19V9h24v10m-24 14h24v14H16zm23-8h3"/></svg></span>
-                            <span class="skill-name">Hardware and printer support</span>
-                        </li>
-                        <li class="skill-item">
-                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect x="12" y="8" width="32" height="40" rx="4"/><path d="M18 18h20m-20 10h20m-20 10h20"/></svg></span>
-                            <span class="skill-name">IT asset inventory</span>
-                        </li>
-                    </ul>
-                </article>
-                <article class="skill-group">
-                    <h3><span class="tool-number" aria-hidden="true">06</span>Business operations</h3>
-                    <ul class="skill-list">
-                        <li class="skill-item">
-                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><path d="M8 9v39h40M18 39V29m10 10V23m10 16V15"/></svg></span>
-                            <span class="skill-name">Excel spend analysis</span>
-                        </li>
-                        <li class="skill-item">
-                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><path d="M7 14h7l6 21h24l5-15H16"/><circle cx="22" cy="43" r="3"/><circle cx="43" cy="43" r="3"/></svg></span>
-                            <span class="skill-name">Purchasing and vendor coordination</span>
-                        </li>
-                        <li class="skill-item">
-                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect x="9" y="13" width="38" height="34" rx="4"/><path d="M9 24h38M19 9v9m18-9v9m-17 17 5 5 11-11"/></svg></span>
-                            <span class="skill-name">Capital project coordination</span>
-                        </li>
-                        <li class="skill-item">
-                            <span class="skill-mark" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect x="11" y="8" width="34" height="40" rx="3"/><path d="M19 19h18m-18 9h18m-18 9h13"/></svg></span>
-                            <span class="skill-name">Process documentation</span>
                         </li>
                     </ul>
                 </article>

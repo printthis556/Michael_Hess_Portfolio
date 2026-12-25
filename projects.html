@@ -227,6 +227,18 @@
             .storm-sky::after, .bolt-trace { animation: none; }
             .project-card, .menu-btn { transition: none; }
         }
+            .workflow-case-study { scroll-margin-top: 2rem; }
+        .workflow-case-study .project-card { padding: clamp(1.15rem, 3vw, 2rem); text-align: left; }
+        .case-kicker { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; font-weight: 700; margin: 0 0 .7rem; }
+        .workflow-case-study h2 { margin: 0 0 .75rem; font-size: clamp(1.5rem, 3vw, 2.1rem); }
+        .case-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,140px),1fr)); gap: .8rem; margin: 1.2rem 0; }
+        .case-metrics div { padding: .9rem; border: 1px solid rgba(255,255,255,.3); border-radius: 12px; background: rgba(0,0,0,.18); }
+        .case-metrics strong, .case-metrics span { display:block; }
+        .case-metrics strong { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.15; }
+        .case-metrics span { margin-top: .35rem; line-height: 1.35; }
+        .case-list { line-height: 1.65; padding-left: 1.3rem; }
+        .case-note { font-size: .92rem; line-height: 1.55; margin-bottom: 0; opacity: .95; }
+        .gallery-heading { margin-top: 2.25rem; }
     </style>
 </head>
 <body>
@@ -277,8 +289,37 @@
         <header class="storm-heading">
             <p class="storm-eyebrow">Michael Hess · Portfolio</p>
             <h1>Projects</h1>
-            <p class="storm-intro">A mix of web apps, operations projects, and things I’ve designed and made through Print This. The software demos are personal or Global Career Accelerator projects; the operations notes describe work at Subaru of Fort Myers.</p>
+            <p class="storm-intro">Applied workflow quality, web development, technical operations, and creative projects. Software demos are personal or Global Career Accelerator projects; work case studies use public-safe summaries.</p>
         </header>
+        <section id="workflow-case-study" class="upcoming-projects workflow-case-study" aria-labelledby="workflow-title">
+            <article class="project-card">
+                <p class="case-kicker">Featured case study · December 2026</p>
+                <h2 id="workflow-title">AI-assisted vehicle receiving &amp; data quality</h2>
+                <p class="project-desc-text">I designed, tested, and refined a human-led workflow that uses AI to perform browser interactions across existing business applications. I defined the business rules, directed execution, and validated the final results. This is workflow automation, not a standalone software product.</p>
+                <div class="case-metrics" aria-label="Documented results">
+                    <div><strong>42</strong><span>New vehicle records</span></div>
+                    <div><strong>7</strong><span>Documented batches</span></div>
+                    <div><strong>0</strong><span>Identified final VIN / stock-entry errors across 42 validated records</span></div>
+                    <div><strong>90</strong><span>Tracked activities, including one practice lookup</span></div>
+                </div>
+                <h3>What I designed and tested</h3>
+                <ul class="case-list">
+                    <li><strong>Input validation:</strong> prioritize authoritative input, check record identifiers and resolve overlapping sources.</li>
+                    <li><strong>Duplicate safeguards:</strong> identify previously processed records, skip valid entries, and avoid unintended changes.</li>
+                    <li><strong>Cross-system reconciliation:</strong> compare records, flag discrepancies, and route ambiguous exceptions for human review.</li>
+                    <li><strong>Quality assurance:</strong> test normal, duplicate, missing-data, and conflicting-status scenarios; validate final outcomes after execution.</li>
+                </ul>
+                <p class="case-note"><strong>Scope:</strong> 89 operational record-level activities: 42 check-ins, 16 skip events, 24 exception reviews, and 7 status reviews; plus 1 practice lookup = 90 total tracked activities, not unique vehicles. A separate 17-entry historical packet informed requirements only and is excluded from these counts. Zero identified final errors is the observed result across the 42 new records after validation, not a guarantee of future accuracy.</p>
+            </article>
+        </section>
+        <section class="upcoming-projects" aria-labelledby="development-title">
+            <h2 id="development-title">Current development projects</h2>
+            <div class="projects-gallery">
+                <article class="project-card"><h3 class="project-desc-title">Responsive Event Website &amp; RSVP</h3><p class="project-desc-text"><strong>In-progress prototype; RSVP not live.</strong> Custom multi-page site with responsive navigation, travel information, and an interactive RSVP workflow. Developing and testing invitation authorization, input validation, error states, and mobile usability with fictional test data. The RSVP backend release remains pending.</p></article>
+                <article class="project-card"><h3 class="project-desc-title">External Client Website Discovery</h3><p class="project-desc-text"><strong>Requirements &amp; discovery; pre-delivery.</strong> Reviewing existing materials, researching competitors, and planning site structure and hosting for a small business website.</p></article>
+            </div>
+        </section>
+        <h2 class="gallery-heading">Web demos &amp; creative projects</h2>
         <div class="projects-gallery">
             <!-- Project 10 (now #1) -->
             <div class="project-card">
@@ -386,8 +427,8 @@
                 <h2 id="operations-heading">Operations Projects</h2>
                 <div class="projects-gallery">
                     <article class="project-card">
-                        <h3 class="project-desc-title">2027 Facilities Operating Plan</h3>
-                        <p class="project-desc-text"><strong>In development.</strong> Preparing a departmental plan for leadership review, including preventive maintenance, equipment lifecycle planning, purchasing controls, and the rationale for proposed capital projects.</p>
+                        <h3 class="project-desc-title">Technical Support &amp; Equipment Deployment</h3>
+                        <p class="project-desc-text"><strong>Completed work.</strong> Supported deployment of six workstations, first-response troubleshooting, and technical escalations. Helped maintain business continuity through coordination with specialist support.</p>
                     </article>
                     <article class="project-card">
                         <h3 class="project-desc-title">Subaru Love Promise Wall</h3>
